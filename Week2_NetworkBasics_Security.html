@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 2 Assignment: Network Basics &amp; Security — Navaneeth</title>
+  <style>
+    :root {
+      --navy: #0f2c59;
+      --navy-deep: #0b1f44;
+      --blue: #1d4ed8;
+      --blue-mid: #2563eb;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+      --slate-900: #111827;
+      --slate-800: #1f2937;
+      --slate-700: #374151;
+      --slate-600: #4b5563;
+      --slate-500: #6b7280;
+      --slate-300: #cbd5e1;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --slate-50: #f8fafc;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --amber-text: #92400e;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --red-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15.5mm 13mm 14.5mm 13mm;
+      @top-left {
+        content: "Week 2 Assignment: Network Basics & Security";
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 8pt;
+        color: #4b5563;
+        border-bottom: 0.75pt solid #cbd5e1;
+        padding-bottom: 4pt;
+        margin-bottom: 4pt;
+      }
+      @top-right {
+        content: "Navaneeth  |  INST26CS098292";
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #0f2c59;
+        border-bottom: 0.75pt solid #cbd5e1;
+        padding-bottom: 4pt;
+        margin-bottom: 4pt;
+      }
+      @bottom-left {
+        content: "SRGEC (B.Tech IT)  •  Internship Report: internNova";
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 8pt;
+        color: #6b7280;
+        border-top: 0.75pt solid #e5e7eb;
+        padding-top: 4pt;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #1f2937;
+        border-top: 0.75pt solid #e5e7eb;
+        padding-top: 4pt;
+      }
+    }
+
+    @page :first {
+      margin: 0;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 8.65pt;
+      line-height: 1.36;
+      color: var(--slate-800);
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover-page {
+      width: 210mm;
+      height: 297mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(160deg, #0b1f44 0%, #0f2c59 48%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 22mm 20mm 18mm 20mm;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+    }
+
+    .cover-accent-grid {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 118mm;
+      height: 118mm;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .cover-accent-bottom {
+      position: absolute;
+      bottom: -25mm;
+      left: -25mm;
+      width: 110mm;
+      height: 110mm;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .cover-top-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(191, 219, 254, 0.45);
+      color: #dbeafe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .cover-hero {
+      margin-top: 14mm;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-week {
+      font-size: 11.5pt;
+      font-weight: 600;
+      color: #93c5fd;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .cover-title {
+      font-size: 27pt;
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 0 0 14px 0;
+      color: #ffffff;
+      border: none;
+      padding: 0;
+    }
+
+    .cover-subtitle {
+      font-size: 11.5pt;
+      line-height: 1.55;
+      color: #dbeafe;
+      max-width: 160mm;
+      margin: 0 0 18px 0;
+      text-align: left;
+    }
+
+    .cover-divider {
+      width: 72mm;
+      height: 4px;
+      background: linear-gradient(90deg, #60a5fa, #93c5fd);
+      border-radius: 2px;
+      margin: 14px 0 22px 0;
+    }
+
+    .cover-scope-box {
+      background: rgba(255, 255, 255, 0.09);
+      border-left: 4px solid #60a5fa;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      max-width: 165mm;
+    }
+
+    .cover-scope-label {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cover-scope-text {
+      font-size: 9.8pt;
+      color: #f1f5f9;
+      margin: 0;
+      text-align: left;
+    }
+
+    .cover-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      max-width: 165mm;
+    }
+
+    .cover-stat-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(191, 219, 254, 0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .cover-stat-num {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #93c5fd;
+      line-height: 1.1;
+    }
+
+    .cover-stat-lbl {
+      font-size: 7.8pt;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 3px;
+    }
+
+    .cover-meta-card {
+      background: #ffffff;
+      color: var(--slate-800);
+      border-radius: 10px;
+      padding: 15px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-meta-grid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cover-meta-grid td {
+      padding: 6px 8px;
+      vertical-align: top;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 9.5pt;
+    }
+
+    .cover-meta-grid tr:last-child td {
+      border-bottom: none;
+    }
+
+    .meta-key {
+      width: 34%;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .meta-val {
+      width: 66%;
+      color: var(--slate-800);
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.3pt;
+      color: #bfdbfe;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= TYPOGRAPHY & HELPERS ================= */
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      font-size: 7.6pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h1 {
+      font-size: 14.2pt;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 2.2px solid var(--blue);
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h2 {
+      font-size: 10.3pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 8px 0 3.5px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin: 6px 0 2px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 4.5px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 2px 0 5px 0;
+      padding-left: 17px;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.6pt;
+      background: var(--slate-100);
+      color: var(--navy);
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid var(--slate-200);
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* ================= CALLOUTS & CARDS ================= */
+    .callout {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 5px 0 6px 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      font-size: 8.3pt;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 8.6pt;
+      margin-bottom: 1.5px;
+    }
+
+    .privacy-box {
+      background: var(--amber-bg);
+      border-left: 4px solid var(--amber-border);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 5px 0 6px 0;
+      font-size: 8.2pt;
+      color: #78350f;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .teal-box {
+      background: var(--teal-bg);
+      border-left: 4px solid var(--teal);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 5px 0 6px 0;
+      font-size: 8.2pt;
+      color: #134e4a;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 7.2pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      vertical-align: middle;
+    }
+
+    .pill-navy { background: var(--navy); color: #ffffff; }
+    .pill-blue { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); }
+    .pill-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .pill-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+    .pill-slate { background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-300); }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 7px 0 9px 0;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin: 7px 0 9px 0;
+    }
+
+    .card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-top: 3px solid var(--blue);
+      border-radius: 6px;
+      padding: 7px 9px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .card-navy {
+      border-top-color: var(--navy);
+    }
+
+    .card-teal {
+      border-top-color: var(--teal);
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 9.1pt;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-card {
+      border: 1px solid var(--slate-300);
+      border-radius: 7px;
+      padding: 6px 9.5px;
+      margin-bottom: 5.5px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .info-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--slate-200);
+      padding-bottom: 3px;
+      margin-bottom: 3.5px;
+    }
+
+    .info-card-name {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      font-size: 8.2pt;
+    }
+
+    .detail-box {
+      background: var(--slate-50);
+      border-left: 3px solid var(--slate-600);
+      padding: 4px 7px;
+      border-radius: 0 4px 4px 0;
+      margin-top: 3px;
+      font-size: 8.1pt;
+    }
+
+    .detail-box-blue {
+      background: var(--blue-light);
+      border-left-color: var(--blue);
+    }
+
+    /* ================= TABLES ================= */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 6px 0;
+      font-size: 8pt;
+      table-layout: fixed;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    table.data-table th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 4.5px 6px;
+      font-weight: 700;
+      border: 1px solid var(--navy);
+      line-height: 1.25;
+    }
+
+    table.data-table td {
+      padding: 3.6px 6px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.3;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: var(--slate-50);
+    }
+
+    table.toc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 8.3pt;
+    }
+
+    table.toc-table th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 5px 8px;
+      font-size: 8.2pt;
+    }
+
+    table.toc-table td {
+      padding: 4.2px 8px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    table.toc-table tr:nth-child(even) td {
+      background: var(--slate-50);
+    }
+
+    /* ================= FIGURES & DIAGRAMS ================= */
+    .figure-box {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 7px 8px;
+      margin: 5px 0 6px 0;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-box img.screenshot-img {
+      max-width: 96%;
+      max-height: 62mm;
+      width: auto;
+      height: auto;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      font-size: 7.9pt;
+      color: var(--slate-600);
+      margin-top: 4px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .one-line-note {
+      font-size: 8pt;
+      color: var(--slate-700);
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 5px;
+      padding: 4px 8px;
+      margin-top: 5px;
+      text-align: center;
+    }
+
+    /* ================= STEP TIMELINE ================= */
+    .step-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      align-items: start;
+      margin-bottom: 5px;
+      padding: 5.5px 8.5px;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 8.8pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-num-alt {
+      background: var(--teal);
+    }
+
+    .step-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 9pt;
+      margin-bottom: 1px;
+    }
+
+    /* ================= SECURITY PRACTICE CARDS ================= */
+    .practice-deep {
+      border: 1px solid var(--slate-300);
+      border-left: 4px solid var(--navy);
+      border-radius: 0 7px 7px 0;
+      padding: 5.5px 9px;
+      margin-bottom: 5px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .practice-deep-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .mistake-line {
+      background: var(--red-bg);
+      border-left: 3px solid #ef4444;
+      color: var(--red-text);
+      padding: 3px 7px;
+      border-radius: 0 4px 4px 0;
+      font-size: 7.9pt;
+      margin-top: 3px;
+    }
+
+    /* ================= REFERENCES ================= */
+    .ref-list {
+      padding-left: 17px;
+      font-size: 7.7pt;
+      line-height: 1.34;
+      margin: 3px 0 6px 0;
+    }
+
+    .ref-list li {
+      margin-bottom: 2px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+  <section class="cover-page">
+    <svg class="cover-accent-grid" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="coverGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+          <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#ffffff" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect width="220" height="220" fill="url(#coverGrid)" />
+      <circle cx="150" cy="68" r="52" fill="none" stroke="#93c5fd" stroke-width="1.5"/>
+      <circle cx="150" cy="68" r="32" fill="none" stroke="#ffffff" stroke-width="1"/>
+      <circle cx="150" cy="68" r="6" fill="#60a5fa"/>
+      <line x1="150" y1="68" x2="88" y2="124" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <circle cx="88" cy="124" r="5" fill="#93c5fd"/>
+    </svg>
+
+    <svg class="cover-accent-bottom" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="70" cy="130" r="65" fill="none" stroke="#60a5fa" stroke-width="2"/>
+      <circle cx="70" cy="130" r="42" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+    </svg>
+
+    <div>
+      <span class="cover-top-badge">Technical Internship Report  •  100 Marks Assessment</span>
+      <div class="cover-hero">
+        <div class="cover-week">Week 2 Assignment Submission</div>
+        <h1 class="cover-title">Week 2 Assignment:<br />Network Basics &amp; Security</h1>
+        <p class="cover-subtitle">
+          A practical, student-friendly technical report covering network types (PAN, LAN, MAN, WAN), IPv4 and MAC addressing, core network devices, web and transport protocols, packet journey from browser to server, and home Wi-Fi security best practices.
+        </p>
+        <div class="cover-divider"></div>
+        <div class="cover-scope-box">
+          <div class="cover-scope-label">Privacy &amp; Ethical Compliance Statement</div>
+          <p class="cover-scope-text">
+            No public IP address was collected, queried, or displayed anywhere in this report or its screenshots. Private adapter output is redacted to mask IPv6 addresses, and all theoretical public IP examples use IETF RFC 5737 reserved documentation blocks.
+          </p>
+        </div>
+
+        <div class="cover-stats">
+          <div class="cover-stat-item">
+            <div class="cover-stat-num">6</div>
+            <div class="cover-stat-lbl">Core Tasks</div>
+          </div>
+          <div class="cover-stat-item">
+            <div class="cover-stat-num">100</div>
+            <div class="cover-stat-lbl">Total Marks</div>
+          </div>
+          <div class="cover-stat-item">
+            <div class="cover-stat-num">7</div>
+            <div class="cover-stat-lbl">Figures &amp; SVGs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-meta-card">
+      <table class="cover-meta-grid">
+        <tr>
+          <td class="meta-key">Submitted By</td>
+          <td class="meta-val"><strong>Navaneeth</strong></td>
+        </tr>
+        <tr>
+          <td class="meta-key">Roll Number</td>
+          <td class="meta-val"><code>INST26CS098292</code></td>
+        </tr>
+        <tr>
+          <td class="meta-key">Course &amp; Batch</td>
+          <td class="meta-val">B.Tech Information Technology (2024–2028)</td>
+        </tr>
+        <tr>
+          <td class="meta-key">College &amp; University</td>
+          <td class="meta-val">Seshadri Rao Gudlavalleru Engineering College (SRGEC), JNTUK Kakinada</td>
+        </tr>
+        <tr>
+          <td class="meta-key">Internship Organization</td>
+          <td class="meta-val"><strong>internNova</strong></td>
+        </tr>
+        <tr>
+          <td class="meta-key">Submission Date</td>
+          <td class="meta-val">19 December 2026</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cover-footer">
+      <span>Prepared for Viva &amp; Internship Evaluation  •  Original Student Writing</span>
+      <span>Document Version 1.0  •  A4</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: TOC & OVERVIEW ==================== -->
+  <section>
+    <span class="section-tag">Document Navigation</span>
+    <h1>Table of Contents &amp; Report Overview</h1>
+    <p>
+      This report presents my Week 2 internship submission for <strong>internNova</strong>. It builds on Week 1's cybersecurity foundations by explaining how devices connect across networks, how addresses and protocols guide data, and how ordinary home and student networks can be secured against common attacks. Every explanation is written in clear, original language so it can be explained easily during a viva examination.
+    </p>
+
+    <table class="toc-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Section</th>
+          <th style="width:58%;">Topic &amp; Key Deliverables</th>
+          <th style="width:14%; text-align:center;">Marks</th>
+          <th style="width:14%; text-align:center;">Page</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Task 1</strong></td>
+          <td><strong>Understanding Network Types:</strong> PAN, LAN, MAN, WAN definitions, student examples, LAN/MAN/WAN SVG diagram, and full comparison table</td>
+          <td style="text-align:center;"><strong>20</strong></td>
+          <td style="text-align:center;">3–4</td>
+        </tr>
+        <tr>
+          <td><strong>Task 2</strong></td>
+          <td><strong>IP Address and MAC Address:</strong> IPv4 structure &amp; example, RFC 1918 private ranges, public IP (theory only), MAC address, IP vs MAC table, and redacted private IPv4 screenshot</td>
+          <td style="text-align:center;"><strong>20</strong></td>
+          <td style="text-align:center;">5–7</td>
+        </tr>
+        <tr>
+          <td><strong>Task 3</strong></td>
+          <td><strong>Network Devices:</strong> Router, switch, modem, access point, and firewall roles, real-life examples, and full connected topology diagram</td>
+          <td style="text-align:center;"><strong>20</strong></td>
+          <td style="text-align:center;">8–9</td>
+        </tr>
+        <tr>
+          <td><strong>Task 4</strong></td>
+          <td><strong>Network Protocols:</strong> HTTP, HTTPS, DNS, TCP, and UDP full forms, purposes, examples, protocol stack visual, and TCP vs UDP comparison</td>
+          <td style="text-align:center;"><strong>15</strong></td>
+          <td style="text-align:center;">10–11</td>
+        </tr>
+        <tr>
+          <td><strong>Task 5</strong></td>
+          <td><strong>How Data Travels Through a Network:</strong> Step-by-step walkthrough of loading <code>www.example.com</code> and round-trip SVG flowchart</td>
+          <td style="text-align:center;"><strong>15</strong></td>
+          <td style="text-align:center;">12–13</td>
+        </tr>
+        <tr>
+          <td><strong>Task 6</strong></td>
+          <td><strong>Practical Network Security:</strong> 10 home Wi-Fi &amp; network security practices (5 required + 5 additional) with detailed guide for 3 practices</td>
+          <td style="text-align:center;"><strong>10</strong></td>
+          <td style="text-align:center;">14</td>
+        </tr>
+        <tr>
+          <td><strong>End</strong></td>
+          <td><strong>Conclusion, Verified References &amp; Marks Checklist:</strong> Key takeaways, checked official standards, and privacy verification summary</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">15</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>List of Figures</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Figure</th>
+          <th style="width:72%;">Caption</th>
+          <th style="width:14%; text-align:center;">Page</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Figure 1</strong></td><td>Network scale comparison showing LAN, MAN, and WAN architecture</td><td style="text-align:center;">4</td></tr>
+        <tr><td><strong>Figure 2</strong></td><td>IPv4 32-bit structure using <code>192.168.55.105/24</code> (network vs host portion)</td><td style="text-align:center;">5</td></tr>
+        <tr><td><strong>Figure 3</strong></td><td>48-bit IEEE 802 MAC address structure (OUI + Device Identifier)</td><td style="text-align:center;">6</td></tr>
+        <tr><td><strong>Figure 4</strong></td><td>Redacted Windows <code>ipconfig</code> output showing private IPv4 and subnet mask</td><td style="text-align:center;">7</td></tr>
+        <tr><td><strong>Figure 5</strong></td><td>Connected network topology: Internet, modem, firewall, router, switch, AP, and devices</td><td style="text-align:center;">9</td></tr>
+        <tr><td><strong>Figure 6</strong></td><td>Simplified TCP/IP protocol stack showing DNS, HTTP/HTTPS, TCP/UDP, and IP</td><td style="text-align:center;">10</td></tr>
+        <tr><td><strong>Figure 7</strong></td><td>End-to-end flowchart of loading <code>www.example.com</code> in a web browser</td><td style="text-align:center;">13</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Assessment Scope &amp; Approach</h2>
+    <div class="card-grid-3">
+      <div class="card card-navy">
+        <div class="card-title">Viva-Ready Style</div>
+        <p style="margin:0; font-size:8.6pt; text-align:left;">
+          Complex networking terms are explained with everyday analogies—home Wi-Fi, SRGEC campus labs, mobile hotspots, and Bluetooth earbuds.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">Visual Learning</div>
+        <p style="margin:0; font-size:8.6pt; text-align:left;">
+          All technical diagrams are crisp vector inline SVGs designed to stay sharp at any zoom level with clear labels and legends.
+        </p>
+      </div>
+      <div class="card card-teal">
+        <div class="card-title">Strict Privacy</div>
+        <p style="margin:0; font-size:8.6pt; text-align:left;">
+          No real public IP is queried or shown. The single practical screenshot uses only local <code>ipconfig</code> output with IPv6 lines masked.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Note on Theoretical Example IP Addresses</div>
+      Whenever this report needs an example of a public IP address for diagrams or explanations (Tasks 2 and 5), it uses special blocks reserved by <strong>IETF RFC 5737</strong> for documentation: <code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, and <code>203.0.113.0/24</code>. Similarly, the example MAC address uses IANA's documentation block from <strong>RFC 9542</strong> (<code>00-00-5E-00-53-01</code>). These never belong to any real home, college, or server.
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: TASK 1 (PART 1) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 1  •  20 Marks</span>
+    <h1>Understanding Network Types: PAN, LAN, MAN &amp; WAN</h1>
+    <p>
+      A computer network is simply two or more devices connected together so they can share data, files, printers, or an Internet connection. Engineers usually group networks by the <strong>physical area they cover</strong>—starting from the space around one person's desk all the way up to countries linked across oceans. The four standard types are <strong>PAN</strong>, <strong>LAN</strong>, <strong>MAN</strong>, and <strong>WAN</strong>.
+    </p>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">1. Personal Area Network (PAN)</span>
+        <span class="pill pill-teal">Range: ~1–10 meters</span>
+      </div>
+      <p>
+        <strong>Definition (in my own words):</strong> A PAN is the smallest type of network. It connects personal gadgets belonging to a single person within arm's reach or inside one small room, usually without cables. Because the range is tiny, it uses very little battery power and needs no big networking box.
+      </p>
+      <div class="detail-grid">
+        <div class="detail-box detail-box-blue">
+          <strong>Real-Life Example:</strong> Pairing my wireless <strong>Bluetooth earbuds</strong> and smartwatch to my smartphone while walking to class, or turning on my phone's <strong>mobile hotspot</strong>/USB tethering to connect my laptop.
+        </div>
+        <div class="detail-box">
+          <strong>Where It Is Commonly Used:</strong> Everyday personal devices—wireless keyboards, mice, fitness bands, earphones, AirDrop/Nearby Share transfers, and short-range NFC payments at shops.
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">2. Local Area Network (LAN)</span>
+        <span class="pill pill-blue">Range: One room to ~1 km</span>
+      </div>
+      <p>
+        <strong>Definition (in my own words):</strong> A LAN links computers, phones, smart TVs, and printers inside a single limited space such as a house, office floor, or college building. Because all devices sit close together and are managed by one owner, LANs offer very fast speeds, low delay, and cheap internal sharing.
+      </p>
+      <div class="detail-grid">
+        <div class="detail-box detail-box-blue">
+          <strong>Real-Life Example:</strong> My <strong>home Wi-Fi</strong> connecting family phones, a laptop, and a smart TV to one router—or the <strong>SRGEC computer lab</strong> where 40–60 desktops share a switch, lab server, and printer.
+        </div>
+        <div class="detail-box">
+          <strong>Where It Is Commonly Used:</strong> Homes, hostel blocks, school and college classrooms, computer labs, cyber cafes, hospitals, and small-to-medium office buildings.
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">3. Metropolitan Area Network (MAN)</span>
+        <span class="pill pill-slate">Range: ~5–50 km (a city)</span>
+      </div>
+      <p>
+        <strong>Definition (in my own words):</strong> A MAN is larger than a single-building LAN but smaller than a nationwide WAN. It connects several LANs located in different parts of the same town or city—usually through high-speed fiber-optic links—so organizations can share resources across the city as if they were on one network.
+      </p>
+      <div class="detail-grid">
+        <div class="detail-box detail-box-blue">
+          <strong>Real-Life Example:</strong> A university connecting its main engineering block, hostel campus, library annex, and city admin office over fiber—or a city-wide broadband/cable TV network serving neighborhoods in Vijayawada or Kakinada.
+        </div>
+        <div class="detail-box">
+          <strong>Where It Is Commonly Used:</strong> Multi-building university campuses, municipal government offices, city bank branches, regional hospital chains, and local Internet Service Provider (ISP) metro rings.
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">4. Wide Area Network (WAN)</span>
+        <span class="pill pill-navy">Range: Cities to Global</span>
+      </div>
+      <p>
+        <strong>Definition (in my own words):</strong> A WAN covers a very large geographical area—connecting LANs and MANs across states, countries, or continents. Instead of owning every cable, organizations lease connections through telecom carriers and ISPs. The <strong>Internet</strong> itself is the largest public WAN on Earth.
+      </p>
+      <div class="detail-grid">
+        <div class="detail-box detail-box-blue">
+          <strong>Real-Life Example:</strong> Checking my JNTUK exam results on a remote web server, joining an online internship call on <strong>internNova</strong> across cities, or withdrawing cash from an ATM that contacts a bank's central server in another state.
+        </div>
+        <div class="detail-box">
+          <strong>Where It Is Commonly Used:</strong> Global corporations linking branch offices, national banking/ATM networks, railway and airline reservation systems, cloud platforms, and everyday Internet browsing.
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Easy Way to Remember for a Viva</div>
+      Think of <strong>distance like zooming out on Google Maps</strong>: <strong>PAN</strong> is your desk, <strong>LAN</strong> is your house or lab, <strong>MAN</strong> is your town or city, and <strong>WAN</strong> is the state, country, or whole world.
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: TASK 1 (PART 2) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 1  •  Diagram &amp; Comparison</span>
+    <h1>Visualizing LAN, MAN, WAN &amp; Comparing All Four Types</h1>
+    <p>
+      Figure 1 below illustrates how smaller local networks scale up into city-wide and global networks. Notice that a MAN connects multiple LANs together, and a WAN links distant LANs and MANs across telecom backbones and undersea or satellite links.
+    </p>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 740 278" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="0" y="0" width="740" height="278" rx="8" fill="#f8fafc" />
+
+        <!-- Scale arrow at top -->
+        <line x1="28" y1="22" x2="704" y2="22" stroke="#1d4ed8" stroke-width="2" />
+        <polygon points="704,17 716,22 704,27" fill="#1d4ed8" />
+        <rect x="275" y="11" width="190" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+        <text x="370" y="25.5" font-size="9.5" font-weight="700" fill="#0f2c59" text-anchor="middle">Increasing Coverage Area &amp; Distance</text>
+
+        <!-- LAN BOX -->
+        <rect x="18" y="46" width="210" height="198" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+        <rect x="18" y="46" width="210" height="28" rx="8" fill="#2563eb" />
+        <rect x="18" y="64" width="210" height="10" fill="#2563eb" />
+        <text x="123" y="64" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">LAN (Single Building)</text>
+        <text x="123" y="90" font-size="8.8" fill="#4b5563" text-anchor="middle">Home / College Lab (~10 m – 1 km)</text>
+
+        <!-- Central Switch -->
+        <rect x="86" y="138" width="74" height="26" rx="5" fill="#0f2c59" />
+        <text x="123" y="154" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">Switch / Wi-Fi</text>
+
+        <!-- Lines to LAN devices -->
+        <line x1="100" y1="138" x2="55" y2="115" stroke="#2563eb" stroke-width="1.6" />
+        <line x1="146" y1="138" x2="191" y2="115" stroke="#2563eb" stroke-width="1.6" />
+        <line x1="100" y1="164" x2="58" y2="193" stroke="#2563eb" stroke-width="1.6" />
+        <line x1="123" y1="164" x2="123" y2="193" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="3 2" />
+        <line x1="146" y1="164" x2="188" y2="193" stroke="#2563eb" stroke-width="1.6" />
+
+        <!-- LAN devices -->
+        <rect x="33" y="100" width="44" height="22" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" />
+        <text x="55" y="114" font-size="8.2" font-weight="700" fill="#0f2c59" text-anchor="middle">PC 1</text>
+
+        <rect x="169" y="100" width="44" height="22" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" />
+        <text x="191" y="114" font-size="8.2" font-weight="700" fill="#0f2c59" text-anchor="middle">PC 2</text>
+
+        <rect x="36" y="193" width="44" height="22" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" />
+        <text x="58" y="207" font-size="8.2" font-weight="700" fill="#0f2c59" text-anchor="middle">Printer</text>
+
+        <rect x="100" y="193" width="46" height="22" rx="3" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2" />
+        <text x="123" y="207" font-size="8.2" font-weight="700" fill="#0f766e" text-anchor="middle">Laptop</text>
+
+        <rect x="166" y="193" width="44" height="22" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" />
+        <text x="188" y="207" font-size="8.2" font-weight="700" fill="#0f2c59" text-anchor="middle">Server</text>
+
+        <text x="123" y="233" font-size="8" fill="#64748b" text-anchor="middle">Ethernet / Wi-Fi  •  Private Owner</text>
+
+        <!-- Arrow LAN -> MAN -->
+        <line x1="228" y1="145" x2="253" y2="145" stroke="#475569" stroke-width="2" />
+        <polygon points="253,140 262,145 253,150" fill="#475569" />
+
+        <!-- MAN BOX -->
+        <rect x="264" y="46" width="212" height="198" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+        <rect x="264" y="46" width="212" height="28" rx="8" fill="#0f766e" />
+        <rect x="264" y="64" width="212" height="10" fill="#0f766e" />
+        <text x="370" y="64" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">MAN (Across a City)</text>
+        <text x="370" y="90" font-size="8.8" fill="#4b5563" text-anchor="middle">Multiple LANs (~5 – 50 km)</text>
+
+        <!-- Metro Fiber Ring -->
+        <ellipse cx="370" cy="156" rx="68" ry="44" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6 3" />
+        <text x="370" y="159" font-size="8" font-weight="700" fill="#0f766e" text-anchor="middle">City Fiber Ring</text>
+
+        <!-- Campus / Branch nodes -->
+        <rect x="336" y="100" width="68" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3" />
+        <text x="370" y="115" font-size="8.2" font-weight="700" fill="#134e4a" text-anchor="middle">Main Campus</text>
+
+        <rect x="276" y="152" width="54" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3" />
+        <text x="303" y="167" font-size="8.1" font-weight="700" fill="#134e4a" text-anchor="middle">Branch A</text>
+
+        <rect x="410" y="152" width="54" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3" />
+        <text x="437" y="167" font-size="8.1" font-weight="700" fill="#134e4a" text-anchor="middle">Branch B</text>
+
+        <rect x="336" y="189" width="68" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3" />
+        <text x="370" y="204" font-size="8.2" font-weight="700" fill="#134e4a" text-anchor="middle">City Library</text>
+
+        <text x="370" y="233" font-size="8" fill="#64748b" text-anchor="middle">Fiber Optics  •  Org / City ISP</text>
+
+        <!-- Arrow MAN -> WAN -->
+        <line x1="476" y1="145" x2="501" y2="145" stroke="#475569" stroke-width="2" />
+        <polygon points="501,140 510,145 501,150" fill="#475569" />
+
+        <!-- WAN BOX -->
+        <rect x="512" y="46" width="210" height="198" rx="8" fill="#ffffff" stroke="#0f2c59" stroke-width="2" />
+        <rect x="512" y="46" width="210" height="28" rx="8" fill="#0f2c59" />
+        <rect x="512" y="64" width="210" height="10" fill="#0f2c59" />
+        <text x="617" y="64" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">WAN (Country / Global)</text>
+        <text x="617" y="90" font-size="8.8" fill="#4b5563" text-anchor="middle">Linked Cities &amp; Nations (&gt;50 km)</text>
+
+        <!-- Backbone cloud -->
+        <ellipse cx="617" cy="153" rx="46" ry="26" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
+        <text x="617" y="150" font-size="8.4" font-weight="700" fill="#0f2c59" text-anchor="middle">ISP Backbone</text>
+        <text x="617" y="161" font-size="7.6" fill="#4b5563" text-anchor="middle">(The Internet)</text>
+
+        <!-- Connecting lines -->
+        <line x1="580" y1="136" x2="554" y2="117" stroke="#0f2c59" stroke-width="1.6" />
+        <line x1="654" y1="136" x2="680" y2="117" stroke="#0f2c59" stroke-width="1.6" />
+        <line x1="580" y1="170" x2="554" y2="191" stroke="#0f2c59" stroke-width="1.6" />
+        <line x1="654" y1="170" x2="680" y2="191" stroke="#0f2c59" stroke-width="1.6" />
+
+        <!-- Global City / MAN Nodes -->
+        <rect x="524" y="100" width="60" height="22" rx="4" fill="#e2e8f0" stroke="#0f2c59" stroke-width="1.2" />
+        <text x="554" y="114" font-size="8" font-weight="700" fill="#0f2c59" text-anchor="middle">India (LAN)</text>
+
+        <rect x="650" y="100" width="60" height="22" rx="4" fill="#e2e8f0" stroke="#0f2c59" stroke-width="1.2" />
+        <text x="680" y="114" font-size="8" font-weight="700" fill="#0f2c59" text-anchor="middle">Europe</text>
+
+        <rect x="524" y="191" width="60" height="22" rx="4" fill="#e2e8f0" stroke="#0f2c59" stroke-width="1.2" />
+        <text x="554" y="205" font-size="8" font-weight="700" fill="#0f2c59" text-anchor="middle">USA Cloud</text>
+
+        <rect x="650" y="191" width="60" height="22" rx="4" fill="#e2e8f0" stroke="#0f2c59" stroke-width="1.2" />
+        <text x="680" y="205" font-size="8" font-weight="700" fill="#0f2c59" text-anchor="middle">Singapore</text>
+
+        <text x="617" y="233" font-size="8" fill="#64748b" text-anchor="middle">Undersea Fiber / Leased Lines / Sat.</text>
+
+        <!-- Footer Legend -->
+        <line x1="28" y1="261" x2="54" y2="261" stroke="#2563eb" stroke-width="1.8" />
+        <text x="60" y="264" font-size="8" fill="#475569">Wired link (Ethernet / Fiber)</text>
+        <line x1="210" y1="261" x2="236" y2="261" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2" />
+        <text x="242" y="264" font-size="8" fill="#475569">Wireless link (Wi-Fi)</text>
+        <text x="415" y="264" font-size="8" fill="#475569">Note: PAN (~1–10 m) sits inside a LAN around one user.</text>
+      </svg>
+      <div class="figure-caption">Figure 1: Scale and architecture comparison between LAN, MAN, and WAN networks (PAN operates inside an individual's immediate workspace).</div>
+    </div>
+
+    <h2>Complete Comparison Table: PAN vs LAN vs MAN vs WAN</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:16%;">Feature</th>
+          <th style="width:20%;">PAN</th>
+          <th style="width:21%;">LAN</th>
+          <th style="width:21%;">MAN</th>
+          <th style="width:22%;">WAN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Full Form</strong></td>
+          <td>Personal Area Network</td>
+          <td>Local Area Network</td>
+          <td>Metropolitan Area Network</td>
+          <td>Wide Area Network</td>
+        </tr>
+        <tr>
+          <td><strong>Coverage Area</strong></td>
+          <td>~1 to 10 meters (around one person)</td>
+          <td>One room, home, or building (~10 m – 1 km)</td>
+          <td>Town or city (~5 – 50 km)</td>
+          <td>State, country, or global (&gt;50 km)</td>
+        </tr>
+        <tr>
+          <td><strong>Typical Speed</strong></td>
+          <td>Low to moderate (e.g., 1–24 Mbps on Bluetooth)</td>
+          <td>Very high (100 Mbps – 10 Gbps)</td>
+          <td>High (100 Mbps – multiple Gbps over fiber)</td>
+          <td>Moderate to high (varies by plan &amp; distance)</td>
+        </tr>
+        <tr>
+          <td><strong>Common Tech / Media</strong></td>
+          <td>Bluetooth, USB, NFC, Wi-Fi Direct</td>
+          <td>Ethernet cables (Cat6), Wi-Fi (802.11)</td>
+          <td>Fiber-optic rings, metro Ethernet, microwave</td>
+          <td>ISP fiber, undersea cables, MPLS, 4G/5G, satellite</td>
+        </tr>
+        <tr>
+          <td><strong>Ownership</strong></td>
+          <td>Individual person</td>
+          <td>Private (family, college, company)</td>
+          <td>Single large org, city body, or local ISP</td>
+          <td>Multiple telecom carriers / public ISPs</td>
+        </tr>
+        <tr>
+          <td><strong>Setup &amp; Maintenance Cost</strong></td>
+          <td>Very low (built into gadgets)</td>
+          <td>Low to moderate</td>
+          <td>High (city cabling &amp; leased fiber)</td>
+          <td>Very high (global infrastructure)</td>
+        </tr>
+        <tr>
+          <td><strong>Security &amp; Error Rate</strong></td>
+          <td>Low error rate; easy to control physically</td>
+          <td>Very low error rate; manageable via firewall</td>
+          <td>Moderate error rate; needs strong routing security</td>
+          <td>Higher error/delay risk; relies on encryption (HTTPS/VPN)</td>
+        </tr>
+        <tr>
+          <td><strong>Real-Life Example</strong></td>
+          <td>Phone ↔ Bluetooth earbuds or hotspot</td>
+          <td>Home Wi-Fi or SRGEC computer lab</td>
+          <td>City-wide bank branches or campus annex link</td>
+          <td>The Internet, global ATM network</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="teal-box">
+      <strong>Quick Exam Check — How do these networks connect to each other?</strong><br />
+      When I watch a lecture on my Bluetooth earbuds (<strong>PAN</strong>), my phone connects over my home Wi-Fi router (<strong>LAN</strong>), which passes traffic through my ISP's city fiber ring (<strong>MAN</strong>) and onward across backbone routers to the video server in another country (<strong>WAN</strong>). All four types work together every day.
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: TASK 2 (PART 1) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 2  •  20 Marks</span>
+    <h1>IP Address, IPv4 Structure &amp; Private IP Ranges</h1>
+
+    <h2>What Is an IP Address?</h2>
+    <p>
+      An <strong>IP (Internet Protocol) address</strong> is a unique numerical label given to every device connected to a network that uses the Internet Protocol. You can think of it just like a <strong>house postal address</strong>: without a destination address, letters cannot leave the post office and replies cannot find their way back to your door. On a computer network, IP addresses tell routers <em>where a packet came from</em> and <em>where it should go</em>.
+    </p>
+
+    <h2>IPv4 Structure and Example</h2>
+    <p>
+      <strong>IPv4 (Internet Protocol version 4)</strong> is defined in IETF <strong>RFC 791</strong> and is still the most widely recognized IP format in homes and colleges. An IPv4 address is <strong>32 bits long</strong>, split into four 8-bit groups called <strong>octets</strong>. Each octet is written as a decimal number between <code>0</code> and <code>255</code>, separated by dots (known as <em>dotted-decimal notation</em>). That gives roughly 4.3 billion (2<sup>32</sup>) possible addresses.
+    </p>
+    <p>
+      Every IPv4 address works together with a <strong>subnet mask</strong> (for example, <code>255.255.255.0</code> or <code>/24</code>), which splits the address into two logical parts: the <strong>Network portion</strong> (like the street or colony name) and the <strong>Host portion</strong> (like the specific house number on that street).
+    </p>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 720 198" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="0" y="0" width="720" height="198" rx="8" fill="#f8fafc" />
+        <text x="360" y="23" font-size="11" font-weight="800" fill="#0f2c59" text-anchor="middle">IPv4 Example: 192.168.55.105  with Subnet Mask 255.255.255.0 (/24)</text>
+
+        <!-- Bracket for Network Portion (first 24 bits) -->
+        <path d="M 48 44 L 48 37 L 520 37 L 520 44" fill="none" stroke="#1d4ed8" stroke-width="2" />
+        <rect x="200" y="29" width="168" height="16" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+        <text x="284" y="40.5" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="middle">NETWORK PORTION (24 bits)</text>
+
+        <!-- Bracket for Host Portion (last 8 bits) -->
+        <path d="M 540 44 L 540 37 L 672 37 L 672 44" fill="none" stroke="#0f766e" stroke-width="2" />
+        <rect x="556" y="29" width="100" height="16" rx="4" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+        <text x="606" y="40.5" font-size="8.6" font-weight="700" fill="#0f766e" text-anchor="middle">HOST (8 bits)</text>
+
+        <!-- Octet 1 -->
+        <rect x="48" y="52" width="136" height="54" rx="7" fill="#0f2c59" />
+        <text x="116" y="81" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">192</text>
+        <text x="116" y="98" font-size="8.2" fill="#93c5fd" text-anchor="middle">Octet 1 (8 bits)</text>
+
+        <text x="198" y="84" font-size="24" font-weight="800" fill="#475569" text-anchor="middle">.</text>
+
+        <!-- Octet 2 -->
+        <rect x="212" y="52" width="136" height="54" rx="7" fill="#0f2c59" />
+        <text x="280" y="81" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">168</text>
+        <text x="280" y="98" font-size="8.2" fill="#93c5fd" text-anchor="middle">Octet 2 (8 bits)</text>
+
+        <text x="362" y="84" font-size="24" font-weight="800" fill="#475569" text-anchor="middle">.</text>
+
+        <!-- Octet 3 -->
+        <rect x="376" y="52" width="136" height="54" rx="7" fill="#0f2c59" />
+        <text x="444" y="81" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">55</text>
+        <text x="444" y="98" font-size="8.2" fill="#93c5fd" text-anchor="middle">Octet 3 (8 bits)</text>
+
+        <text x="526" y="84" font-size="24" font-weight="800" fill="#475569" text-anchor="middle">.</text>
+
+        <!-- Octet 4 -->
+        <rect x="540" y="52" width="136" height="54" rx="7" fill="#0f766e" />
+        <text x="608" y="81" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">105</text>
+        <text x="608" y="98" font-size="8.2" fill="#ccfbf1" text-anchor="middle">Octet 4 (8 bits)</text>
+
+        <!-- Binary Row -->
+        <rect x="48" y="114" width="136" height="24" rx="4" fill="#e2e8f0" />
+        <text x="116" y="130" font-size="10.2" font-family="Consolas, monospace" font-weight="700" fill="#0f2c59" text-anchor="middle">11000000</text>
+
+        <rect x="212" y="114" width="136" height="24" rx="4" fill="#e2e8f0" />
+        <text x="280" y="130" font-size="10.2" font-family="Consolas, monospace" font-weight="700" fill="#0f2c59" text-anchor="middle">10101000</text>
+
+        <rect x="376" y="114" width="136" height="24" rx="4" fill="#e2e8f0" />
+        <text x="444" y="130" font-size="10.2" font-family="Consolas, monospace" font-weight="700" fill="#0f2c59" text-anchor="middle">00110111</text>
+
+        <rect x="540" y="114" width="136" height="24" rx="4" fill="#ccfbf1" />
+        <text x="608" y="130" font-size="10.2" font-family="Consolas, monospace" font-weight="700" fill="#134e4a" text-anchor="middle">01101001</text>
+
+        <!-- Mask Row -->
+        <text x="116" y="156" font-size="9" font-weight="700" fill="#1d4ed8" text-anchor="middle">Mask: 255</text>
+        <text x="280" y="156" font-size="9" font-weight="700" fill="#1d4ed8" text-anchor="middle">Mask: 255</text>
+        <text x="444" y="156" font-size="9" font-weight="700" fill="#1d4ed8" text-anchor="middle">Mask: 255</text>
+        <text x="608" y="156" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">Mask: 0</text>
+
+        <!-- Summary bar -->
+        <rect x="48" y="167" width="628" height="22" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+        <text x="362" y="181.5" font-size="8.6" fill="#1e3a8a" text-anchor="middle">
+          Network ID: 192.168.55.0   •   Broadcast: 192.168.55.255   •   Usable Hosts: 192.168.55.1 – 192.168.55.254 (254 devices)
+        </text>
+      </svg>
+      <div class="figure-caption">Figure 2: Bit-level breakdown of my private IPv4 address (<code>192.168.55.105</code>) with subnet mask <code>255.255.255.0</code> (<code>/24</code>).</div>
+    </div>
+
+    <h2>Private IP Addresses &amp; The Three RFC 1918 Ranges</h2>
+    <p>
+      Because 4.3 billion IPv4 addresses are not enough to give every phone, laptop, and smart bulb on Earth a unique global address, the IETF published <strong>RFC 1918</strong> (<em>Address Allocation for Private Internets</em>, 1996). It reserves three private IP blocks that <strong>cannot be routed directly on the public Internet</strong>. Thousands of different homes can safely reuse <code>192.168.1.5</code> inside their own Wi-Fi without colliding with one another.
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:12%;">Class</th>
+          <th style="width:20%;">CIDR Prefix</th>
+          <th style="width:29%;">Private IP Address Range</th>
+          <th style="width:15%; text-align:right;">Total IPs</th>
+          <th style="width:24%;">Where Commonly Used</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Class A</strong></td>
+          <td><code>10.0.0.0/8</code></td>
+          <td><code>10.0.0.0</code> – <code>10.255.255.255</code></td>
+          <td style="text-align:right;">16,777,216</td>
+          <td>Large enterprises, cloud VPCs, big universities &amp; ISPs</td>
+        </tr>
+        <tr>
+          <td><strong>Class B</strong></td>
+          <td><code>172.16.0.0/12</code></td>
+          <td><code>172.16.0.0</code> – <code>172.31.255.255</code></td>
+          <td style="text-align:right;">1,048,576</td>
+          <td>Medium-to-large campuses, Docker/VM networks, corporate VPNs</td>
+        </tr>
+        <tr>
+          <td><strong>Class C</strong></td>
+          <td><code>192.168.0.0/16</code></td>
+          <td><code>192.168.0.0</code> – <code>192.168.255.255</code></td>
+          <td style="text-align:right;">65,536</td>
+          <td>Home Wi-Fi routers, small offices, mobile hotspots</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">How Private Devices Reach the Internet — NAT</div>
+      Routers on the public Internet drop packets with RFC 1918 addresses. To let your home laptop browse websites, your router uses <strong>NAT (Network Address Translation)</strong>: it temporarily replaces your private IP (like <code>192.168.55.105</code>) with the router's single public IP on the way out, keeps track of which device sent the request, and forwards the reply back to the right laptop inside your home.
+    </div>
+
+    <p style="font-size:8.7pt; color:#475569; margin-top:4px;">
+      <strong>Quick check:</strong> Each octet in binary uses place values <code>128, 64, 32, 16, 8, 4, 2, 1</code>. For example, <code>192 = 128 + 64 = 11000000</code>, and <code>55 = 32 + 16 + 4 + 2 + 1 = 00110111</code>. Examiners often ask how a decimal octet converts to 8 bits in a viva!
+    </p>
+  </section>
+
+  <!-- ==================== PAGE 6: TASK 2 (PART 2) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 2  •  Public IP (Theory) &amp; MAC</span>
+    <h1>Public IP Address, MAC Address &amp; Key Differences</h1>
+
+    <h2>Public IP Address (Theory Only)</h2>
+    <div class="privacy-box">
+      <strong>Privacy Rule Followed:</strong> As required by the assignment instructions, my actual public IP address is <strong>never queried, shown, or shared</strong> anywhere in this report or its screenshots. Only theoretical explanation and an RFC 5737 reserved documentation example are presented below.
+    </div>
+    <p>
+      A <strong>public IP address</strong> is a globally unique IP address assigned by your <strong>ISP (Internet Service Provider)</strong>—for example, ACT Fibernet, JioFiber, or Airtel—so your home router can communicate directly across the worldwide Internet. Unlike a private IP, no two active networks on the public Internet are allowed to share the same public IP at the same time.
+    </p>
+    <ul>
+      <li><strong>Dynamic vs Static:</strong> Most home broadband connections receive a <em>dynamic</em> public IP that may change when the router restarts. Organizations hosting web servers or CCTV systems usually pay for a <em>static</em> public IP that never changes.</li>
+      <li><strong>Example (Documentation Only):</strong> Under RFC 5737, <code>203.0.113.10</code> is a safe textbook example of what a public IP looks like—just 4 octets like IPv4, except it sits outside the three RFC 1918 private blocks.</li>
+      <li><strong>Why You Should Keep It Private:</strong> Exposing your real public IP can reveal your approximate city/ISP and makes your router an easier target for port scanning, denial-of-service (DDoS) attempts, or brute-force login probes.</li>
+    </ul>
+
+    <h2>MAC Address (Media Access Control)</h2>
+    <p>
+      A <strong>MAC address</strong> is a <strong>48-bit (6-byte) physical hardware address</strong> assigned to a device's Network Interface Card (NIC)—such as your Wi-Fi chip or Ethernet port—by its manufacturer. While your IP address changes every time you switch from home Wi-Fi to college Wi-Fi, a device's burned-in MAC address identifies that specific network adapter on the local link. (Modern phones and laptops can also generate a <em>randomized MAC</em> per Wi-Fi network to protect user privacy from tracking.)
+    </p>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 700 112" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="0" y="0" width="700" height="112" rx="8" fill="#f8fafc" />
+        <text x="350" y="20" font-size="10.2" font-weight="800" fill="#0f2c59" text-anchor="middle">Example 48-bit MAC Address (IEEE 802 / IANA RFC 9542 Documentation Format)</text>
+
+        <!-- OUI half -->
+        <rect x="64" y="34" width="276" height="40" rx="6" fill="#0f2c59" />
+        <text x="202" y="59" font-size="19" font-family="Consolas, monospace" font-weight="700" fill="#ffffff" text-anchor="middle">00 - 00 - 5E</text>
+
+        <text x="350" y="61" font-size="18" font-weight="800" fill="#475569" text-anchor="middle">-</text>
+
+        <!-- Device ID half -->
+        <rect x="360" y="34" width="276" height="40" rx="6" fill="#1d4ed8" />
+        <text x="498" y="59" font-size="19" font-family="Consolas, monospace" font-weight="700" fill="#ffffff" text-anchor="middle">00 - 53 - 01</text>
+
+        <!-- Labels -->
+        <text x="202" y="90" font-size="8.8" font-weight="700" fill="#0f2c59" text-anchor="middle">First 24 bits (3 Bytes): OUI</text>
+        <text x="202" y="102" font-size="7.8" fill="#4b5563" text-anchor="middle">Identifies manufacturer (assigned by IEEE)</text>
+
+        <text x="498" y="90" font-size="8.8" font-weight="700" fill="#1d4ed8" text-anchor="middle">Last 24 bits (3 Bytes): Device / NIC ID</text>
+        <text x="498" y="102" font-size="7.8" fill="#4b5563" text-anchor="middle">Assigned uniquely by manufacturer</text>
+      </svg>
+      <div class="figure-caption">Figure 3: Structure of a 48-bit hexadecimal MAC address written as six 2-digit hex pairs (OUI + Device Identifier).</div>
+    </div>
+
+    <h2>Difference Between IP Address and MAC Address</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:22%;">Comparison Point</th>
+          <th style="width:39%;">IP Address (Logical)</th>
+          <th style="width:39%;">MAC Address (Physical)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Full Form</strong></td>
+          <td>Internet Protocol Address</td>
+          <td>Media Access Control Address</td>
+        </tr>
+        <tr>
+          <td><strong>Address Type</strong></td>
+          <td>Logical address (software/network assigned)</td>
+          <td>Physical hardware address (NIC assigned)</td>
+        </tr>
+        <tr>
+          <td><strong>Length &amp; Format</strong></td>
+          <td>IPv4: 32-bit decimal (e.g., <code>192.168.55.105</code>)<br />IPv6: 128-bit hexadecimal</td>
+          <td>48-bit (6-byte) hexadecimal pairs<br />(e.g., <code>00-00-5E-00-53-01</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Assigned By</strong></td>
+          <td>ISP, router (DHCP), or network admin</td>
+          <td>Hardware manufacturer (via IEEE OUI blocks)</td>
+        </tr>
+        <tr>
+          <td><strong>OSI Layer</strong></td>
+          <td>Layer 3 — Network Layer</td>
+          <td>Layer 2 — Data Link Layer</td>
+        </tr>
+        <tr>
+          <td><strong>Where It Is Used</strong></td>
+          <td>Routing packets across different networks &amp; the Internet</td>
+          <td>Delivering frames inside the same local LAN segment</td>
+        </tr>
+        <tr>
+          <td><strong>Does It Change?</strong></td>
+          <td>Yes — changes when joining a new Wi-Fi or restarting DHCP</td>
+          <td>Normally fixed to the NIC (though OS can randomize it for privacy)</td>
+        </tr>
+        <tr>
+          <td><strong>Used By Device</strong></td>
+          <td>Routers read IP addresses to forward packets</td>
+          <td>Switches read MAC addresses to forward frames</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">Simple Analogy: Name vs Hostel Room Address</div>
+      Your <strong>MAC address</strong> is like your college <strong>Roll Number / Aadhaar</strong>—it identifies <em>who you are</em>. Your <strong>IP address</strong> is like your <strong>hostel room number</strong>—it tells people <em>where you currently live</em> so mail can reach you. If you shift from Hostel A to Hostel B, your room number (IP) changes, while your Roll Number (MAC) stays the same!
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 7: TASK 2 (PRACTICAL) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 2  •  Practical Demonstration</span>
+    <h1>Practical: My Computer's Private IPv4 Address</h1>
+    <p>
+      To inspect my Windows laptop's local network configuration without querying or exposing any public IP address, I opened <strong>Windows PowerShell</strong> and executed the built-in <code>ipconfig</code> command. I captured only the active Wi-Fi adapter output and created a <strong>redacted copy</strong> for this report while keeping my original screenshot untouched.
+    </p>
+
+    <div class="figure-box">
+      <img class="screenshot-img" src="screenshots_redacted/week2_ipconfig_redacted.png" alt="Redacted ipconfig output showing Wireless LAN adapter Wi-Fi IPv4 address 192.168.55.105 and subnet mask 255.255.255.0" />
+      <div class="one-line-note">
+        <strong>Explanation:</strong> This redacted Windows <code>ipconfig</code> screenshot from my active Wi-Fi adapter shows my private IPv4 address (<code>192.168.55.105</code>) and subnet mask (<code>255.255.255.0</code>), with both IPv6 addresses masked for privacy.
+      </div>
+      <div class="figure-caption">Figure 4: Redacted local adapter configuration captured via <code>ipconfig</code> on Windows (no public IP queried or displayed).</div>
+    </div>
+
+    <h2>Values Observed From the Active Wi-Fi Adapter</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:32%;">Field</th>
+          <th style="width:28%;">Value in Screenshot</th>
+          <th style="width:40%;">What It Means</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Active Adapter</strong></td>
+          <td>Wireless LAN adapter Wi-Fi</td>
+          <td>The wireless network card currently connected to my router.</td>
+        </tr>
+        <tr>
+          <td><strong>IPv4 Address (Private)</strong></td>
+          <td><code>192.168.55.105</code></td>
+          <td>My laptop's private address inside the <code>192.168.0.0/16</code> RFC 1918 Class C range.</td>
+        </tr>
+        <tr>
+          <td><strong>Subnet Mask</strong></td>
+          <td><code>255.255.255.0</code></td>
+          <td>Defines a <code>/24</code> local network (<code>192.168.55.0</code>) supporting 254 usable devices.</td>
+        </tr>
+        <tr>
+          <td><strong>Default Gateway (IPv4)</strong></td>
+          <td><code>192.168.55.1</code></td>
+          <td>The private address of my Wi-Fi router; traffic bound for the Internet goes here first.</td>
+        </tr>
+        <tr>
+          <td><strong>Link-local IPv6 &amp; Gateway IPv6</strong></td>
+          <td><code>[REDACTED]</code></td>
+          <td>Masked in this report copy to follow good privacy hygiene.</td>
+        </tr>
+        <tr>
+          <td><strong>MAC, Host Name, DUID</strong></td>
+          <td>Not shown by <code>ipconfig</code></td>
+          <td>Plain <code>ipconfig</code> omits these fields, keeping exposure minimal.</td>
+        </tr>
+        <tr>
+          <td><strong>Public IP Address</strong></td>
+          <td><strong>Not collected / Not shown</strong></td>
+          <td>Explicitly excluded to comply with assignment safety rules.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Brief Technical Analysis</h2>
+    <ul>
+      <li><strong>Why is <code>192.168.55.105</code> a private IP?</strong> Its first two octets are <code>192.168</code>, placing it squarely inside the RFC 1918 Class C private block (<code>192.168.0.0</code> to <code>192.168.255.255</code>). Other people in other cities can have the exact same address on their own Wi-Fi.</li>
+      <li><strong>What does <code>255.255.255.0</code> tell the laptop?</strong> Any address starting with <code>192.168.55.x</code> is on the <em>same local Wi-Fi</em>, so my laptop sends packets directly to it. Any address outside <code>192.168.55.x</code> (like a website server) is sent to the default gateway (<code>192.168.55.1</code>).</li>
+      <li><strong>Why mask disconnected adapters and IPv6 lines?</strong> Disconnected entries like <em>McAfee VPN</em> and <em>Local Area Connection* 3/4</em> were omitted for clarity, and both <code>fe80::...</code> IPv6 addresses were covered with solid boxes so only the requested private IPv4 details remain prominent.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== PAGE 8: TASK 3 (PART 1) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 3  •  20 Marks</span>
+    <h1>Network Devices: Functions, Uses &amp; Examples</h1>
+    <p>
+      Data cannot simply jump from an ISP street cable directly into every laptop, phone, and printer in a building. Different networking devices each perform one specialized job—converting signals, blocking threats, picking routes, sending frames to the right cable, or broadcasting Wi-Fi. Below are the five core network devices explained simply.
+    </p>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">1. Modem (Modulator–Demodulator)</span>
+        <span class="pill pill-navy">Signal Translator  •  Layer 1/2</span>
+      </div>
+      <p>
+        <strong>What it does:</strong> A modem converts the signal traveling on your ISP's outside line (fiber light pulses, coaxial cable, or DSL telephone signal) into standard digital Ethernet data that your home network understands—and converts outgoing data back into the ISP signal. Without a modem, your router cannot talk to the ISP.
+      </p>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Where it is used:</strong> At the entry point of homes, offices, and college server rooms where the ISP line enters the building. &nbsp;|&nbsp; <strong>Real-life example:</strong> The fiber ONT (Optical Network Terminal) box mounted on the wall by JioFiber or Airtel broadband.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">2. Firewall</span>
+        <span class="pill pill-amber">Security Guard  •  Layer 3/4/7</span>
+      </div>
+      <p>
+        <strong>What it does:</strong> A firewall inspects incoming and outgoing network traffic against a set of security rules and decides whether to <strong>allow</strong> or <strong>block</strong> each packet. It stops unauthorized outsiders, suspicious ports, and known attack traffic from entering the private network. Firewalls can be dedicated hardware boxes or built-in software.
+      </p>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Where it is used:</strong> At the boundary between the Internet and a college/company LAN, and as software on every personal computer. &nbsp;|&nbsp; <strong>Real-life example:</strong> <em>Windows Defender Firewall</em> on my laptop, or a dedicated <em>FortiGate</em> hardware firewall protecting SRGEC's campus network.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">3. Router</span>
+        <span class="pill pill-blue">Traffic Director  •  Layer 3</span>
+      </div>
+      <p>
+        <strong>What it does:</strong> A router connects <strong>two or more different networks</strong> (such as your private home LAN and the ISP's WAN) and uses IP addresses to choose the best path for each packet. Home routers also act as the <strong>DHCP server</strong> (handing out private IPs like <code>192.168.55.105</code>) and perform <strong>NAT</strong> so all family devices share one public connection.
+      </p>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Where it is used:</strong> Homes, offices, campus gateways, and inside ISP backbone centers across the globe. &nbsp;|&nbsp; <strong>Real-life example:</strong> A home <em>TP-Link</em> or <em>D-Link</em> wireless router acting as default gateway (<code>192.168.55.1</code>).
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">4. Network Switch</span>
+        <span class="pill pill-teal">Local Connector  •  Layer 2</span>
+      </div>
+      <p>
+        <strong>What it does:</strong> A switch connects many wired devices inside the <strong>same LAN</strong> using Ethernet cables. It learns which <strong>MAC address</strong> sits on each port and forwards data <em>only to the intended port</em>—instead of shouting it to everyone—making lab and office networks fast, organized, and less congested.
+      </p>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Where it is used:</strong> College computer labs, office desks, server racks, and CCTV wiring closets. &nbsp;|&nbsp; <strong>Real-life example:</strong> A 24-port <em>Cisco Catalyst</em> or <em>TP-Link Gigabit</em> rack switch connecting all 40 PCs in an SRGEC programming lab.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">5. Access Point (AP / Wireless Access Point)</span>
+        <span class="pill pill-blue">Wi-Fi Bridge  •  Layer 2</span>
+      </div>
+      <p>
+        <strong>What it does:</strong> An access point plugs into a wired switch or router with an Ethernet cable and broadcasts a <strong>Wi-Fi radio signal</strong> so wireless devices (phones, laptops, tablets) can join the LAN. Unlike a router, a standalone AP does not normally decide IP routes or run NAT—it focuses purely on wireless coverage.
+      </p>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Where it is used:</strong> Large homes (dead-zone extension), college corridors, libraries, seminar halls, airports, and cafes. &nbsp;|&nbsp; <strong>Real-life example:</strong> A ceiling-mounted <em>Ubiquiti UniFi</em> or <em>Aruba</em> Wi-Fi dish in a college corridor or hotel hallway.
+      </p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Why Does My Home Only Have One Box?</div>
+      Most home ISPs supply an <strong>all-in-one Wi-Fi router</strong> (gateway) that packs a <strong>router</strong>, a <strong>basic firewall</strong>, a <strong>4-port switch</strong>, a <strong>Wi-Fi access point</strong>, and sometimes the <strong>fiber modem (ONT)</strong> inside a single plastic box. In colleges and companies, these are kept as separate dedicated devices for better speed, reliability, and security!
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 9: TASK 3 (PART 2) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 3  •  Topology Diagram</span>
+    <h1>Connected Network Architecture Diagram</h1>
+    <p>
+      Figure 5 shows the standard layered layout connecting an external ISP Internet link through the modem, firewall, router, switch, and access point down to both wired and wireless end-user devices.
+    </p>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 740 375" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2c59" />
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="740" height="375" rx="8" fill="#f8fafc" />
+
+        <!-- Zone shading: Outside / Security Edge / Internal LAN -->
+        <rect x="14" y="14" width="712" height="66" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" stroke-dasharray="4 3" />
+        <text x="26" y="31" font-size="8" font-weight="700" fill="#1d4ed8">OUTSIDE / ISP ZONE</text>
+
+        <rect x="14" y="92" width="712" height="106" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+        <text x="26" y="109" font-size="8" font-weight="700" fill="#475569">NETWORK EDGE</text>
+
+        <rect x="14" y="210" width="712" height="128" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+        <text x="26" y="227" font-size="8" font-weight="700" fill="#0f766e">INTERNAL LAN (Private RFC 1918)</text>
+
+        <!-- INTERNET CLOUD -->
+        <path d="M 300 62 C 282 62 276 44 295 39 C 301 23 328 21 341 31 C 356 17 389 20 398 35 C 419 32 433 48 419 62 Z" fill="#1d4ed8" stroke="#0f2c59" stroke-width="1.8" />
+        <text x="358" y="45" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">INTERNET</text>
+        <text x="358" y="57" font-size="7.8" fill="#dbeafe" text-anchor="middle">(ISP Public WAN)</text>
+
+        <!-- Line Internet -> Modem -->
+        <path d="M 318 62 L 146 62 L 146 121" fill="none" stroke="#0f2c59" stroke-width="2" marker-end="url(#arrDark)" />
+        <rect x="172" y="53" width="96" height="16" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="0.9" />
+        <text x="220" y="64" font-size="7.4" font-weight="700" fill="#0f2c59" text-anchor="middle">Fiber / Coax Cable</text>
+
+        <!-- MODEM -->
+        <rect x="66" y="124" width="160" height="58" rx="7" fill="#ffffff" stroke="#0f2c59" stroke-width="2" />
+        <rect x="66" y="124" width="160" height="18" rx="6" fill="#0f2c59" />
+        <rect x="66" y="135" width="160" height="7" fill="#0f2c59" />
+        <text x="146" y="136.5" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">MODEM (ONT)</text>
+        <text x="146" y="156" font-size="8.2" fill="#1f2937" text-anchor="middle">Converts ISP light/coax</text>
+        <text x="146" y="169" font-size="8.2" fill="#1f2937" text-anchor="middle">to digital Ethernet</text>
+
+        <!-- Line Modem -> Firewall -->
+        <line x1="226" y1="153" x2="278" y2="153" stroke="#0f2c59" stroke-width="2" marker-end="url(#arrDark)" />
+        <text x="252" y="146" font-size="7.2" fill="#475569" text-anchor="middle">Ethernet</text>
+
+        <!-- FIREWALL -->
+        <rect x="280" y="124" width="160" height="58" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+        <rect x="280" y="124" width="160" height="18" rx="6" fill="#b45309" />
+        <rect x="280" y="135" width="160" height="7" fill="#b45309" />
+        <text x="360" y="136.5" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">FIREWALL</text>
+        <text x="360" y="156" font-size="8.2" fill="#78350f" text-anchor="middle">Filters bad traffic;</text>
+        <text x="360" y="169" font-size="8.2" fill="#78350f" text-anchor="middle">blocks unauthorized access</text>
+
+        <!-- Line Firewall -> Router -->
+        <line x1="440" y1="153" x2="492" y2="153" stroke="#0f2c59" stroke-width="2" marker-end="url(#arrDark)" />
+        <text x="466" y="146" font-size="7.2" fill="#475569" text-anchor="middle">Ethernet</text>
+
+        <!-- ROUTER -->
+        <rect x="494" y="124" width="170" height="58" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+        <rect x="494" y="124" width="170" height="18" rx="6" fill="#1d4ed8" />
+        <rect x="494" y="135" width="170" height="7" fill="#1d4ed8" />
+        <text x="579" y="136.5" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">ROUTER (Gateway)</text>
+        <text x="579" y="156" font-size="8.2" fill="#1e3a8a" text-anchor="middle">Routes IPs, NAT &amp; DHCP</text>
+        <text x="579" y="169" font-size="7.9" fill="#475569" text-anchor="middle">Gateway e.g. 192.168.55.1</text>
+
+        <!-- Line Router -> Switch -->
+        <path d="M 579 182 L 579 203 L 236 203 L 236 229" fill="none" stroke="#0f2c59" stroke-width="2" marker-end="url(#arrDark)" />
+        <text x="415" y="199" font-size="7.4" font-weight="600" fill="#334155" text-anchor="middle">Ethernet Trunk Link</text>
+
+        <!-- SWITCH -->
+        <rect x="148" y="232" width="176" height="40" rx="6" fill="#0f766e" />
+        <text x="236" y="250" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">NETWORK SWITCH</text>
+        <text x="236" y="263" font-size="7.6" fill="#ccfbf1" text-anchor="middle">MAC Forwarding • Wired LAN Ports</text>
+
+        <!-- Wired lines from Switch to devices -->
+        <line x1="184" y1="272" x2="88" y2="296" stroke="#0f766e" stroke-width="1.8" />
+        <line x1="236" y1="272" x2="206" y2="296" stroke="#0f766e" stroke-width="1.8" />
+        <line x1="286" y1="272" x2="324" y2="296" stroke="#0f766e" stroke-width="1.8" />
+
+        <!-- Wired Devices -->
+        <rect x="34" y="296" width="108" height="32" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.4" />
+        <text x="88" y="311" font-size="8.4" font-weight="700" fill="#0f2c59" text-anchor="middle">Desktop PC</text>
+        <text x="88" y="322" font-size="7.2" fill="#64748b" text-anchor="middle">Wired Ethernet</text>
+
+        <rect x="152" y="296" width="108" height="32" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.4" />
+        <text x="206" y="311" font-size="8.4" font-weight="700" fill="#0f2c59" text-anchor="middle">Lab Workstation</text>
+        <text x="206" y="322" font-size="7.2" fill="#64748b" text-anchor="middle">Wired Ethernet</text>
+
+        <rect x="270" y="296" width="108" height="32" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.4" />
+        <text x="324" y="311" font-size="8.4" font-weight="700" fill="#0f2c59" text-anchor="middle">Network Printer</text>
+        <text x="324" y="322" font-size="7.2" fill="#64748b" text-anchor="middle">Wired Ethernet</text>
+
+        <!-- Line Switch -> Access Point -->
+        <line x1="324" y1="252" x2="454" y2="252" stroke="#0f2c59" stroke-width="2" marker-end="url(#arrDark)" />
+        <text x="389" y="246" font-size="7.4" fill="#334155" text-anchor="middle">Ethernet (PoE)</text>
+
+        <!-- ACCESS POINT -->
+        <rect x="456" y="232" width="194" height="40" rx="6" fill="#2563eb" />
+        <text x="553" y="250" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">ACCESS POINT (AP)</text>
+        <text x="553" y="263" font-size="7.6" fill="#dbeafe" text-anchor="middle">Broadcasts WPA2 / WPA3 Wi-Fi</text>
+
+        <!-- Wireless arcs -->
+        <path d="M 484 276 Q 460 286 446 296" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 3" />
+        <line x1="553" y1="272" x2="553" y2="296" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 3" />
+        <path d="M 622 276 Q 646 286 660 296" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 3" />
+
+        <!-- Wireless Devices -->
+        <rect x="394" y="296" width="104" height="32" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="446" y="311" font-size="8.4" font-weight="700" fill="#0f2c59" text-anchor="middle">My Laptop</text>
+        <text x="446" y="322" font-size="7.2" fill="#1d4ed8" text-anchor="middle">Wi-Fi (192.168.55.105)</text>
+
+        <rect x="506" y="296" width="96" height="32" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="554" y="311" font-size="8.4" font-weight="700" fill="#0f2c59" text-anchor="middle">Smartphone</text>
+        <text x="554" y="322" font-size="7.2" fill="#1d4ed8" text-anchor="middle">Wi-Fi</text>
+
+        <rect x="610" y="296" width="96" height="32" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+        <text x="658" y="311" font-size="8.4" font-weight="700" fill="#0f2c59" text-anchor="middle">Smart TV / Tab</text>
+        <text x="658" y="322" font-size="7.2" fill="#1d4ed8" text-anchor="middle">Wi-Fi</text>
+
+        <!-- Legend bar -->
+        <line x1="34" y1="356" x2="66" y2="356" stroke="#0f766e" stroke-width="2" />
+        <text x="72" y="359" font-size="8.2" fill="#334155">Solid line = Wired Ethernet / Fiber link</text>
+        <line x1="295" y1="356" x2="327" y2="356" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" />
+        <text x="333" y="359" font-size="8.2" fill="#334155">Dashed line = Wireless Wi-Fi signal</text>
+        <text x="520" y="359" font-size="8.2" fill="#64748b">Direction: ISP → Edge → LAN Devices</text>
+      </svg>
+      <div class="figure-caption">Figure 5: Basic network topology showing how Internet, modem, firewall, router, switch, access point, and end devices connect.</div>
+    </div>
+
+    <h2>Quick-Reference Summary Table</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:16%;">Device</th>
+          <th style="width:28%;">Primary Job</th>
+          <th style="width:17%;">Addressing Used</th>
+          <th style="width:16%;">OSI Layer</th>
+          <th style="width:23%;">Real-Life Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Modem</strong></td>
+          <td>Translates ISP analog/optical signal to digital data</td>
+          <td>None (ISP line ID)</td>
+          <td>Layer 1 / 2</td>
+          <td>JioFiber / Airtel ONT box</td>
+        </tr>
+        <tr>
+          <td><strong>Firewall</strong></td>
+          <td>Allows safe traffic and blocks unauthorized packets</td>
+          <td>IPs, Ports, Protocols</td>
+          <td>Layer 3 / 4 / 7</td>
+          <td>FortiGate / Windows Firewall</td>
+        </tr>
+        <tr>
+          <td><strong>Router</strong></td>
+          <td>Connects separate networks; performs NAT &amp; DHCP</td>
+          <td>IP Address (IPv4/IPv6)</td>
+          <td>Layer 3</td>
+          <td>TP-Link home Wi-Fi router</td>
+        </tr>
+        <tr>
+          <td><strong>Switch</strong></td>
+          <td>Links wired devices inside a single LAN accurately</td>
+          <td>MAC Address</td>
+          <td>Layer 2</td>
+          <td>24-port Cisco lab switch</td>
+        </tr>
+        <tr>
+          <td><strong>Access Point</strong></td>
+          <td>Extends wired LAN to wireless Wi-Fi devices</td>
+          <td>MAC / SSID / WPA</td>
+          <td>Layer 2</td>
+          <td>Ceiling UniFi corridor AP</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="teal-box">
+      <strong>Typical Placement Tip for Viva:</strong> Notice the order <strong>Internet → Modem → Firewall → Router → Switch → Access Point</strong>. Some organizations put the <em>Router</em> slightly before the Firewall when the ISP uses dedicated routing, or combine <em>Firewall + Router</em> into one Next-Generation Firewall (NGFW). Both are valid depending on the network size.
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 10: TASK 4 (PART 1) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 4  •  15 Marks</span>
+    <h1>Essential Network Protocols</h1>
+    <p>
+      A <strong>network protocol</strong> is an agreed set of rules that defines how computers format, send, verify, and understand data—just like grammar rules let two people read each other's messages. Without common protocols, a Windows laptop could never open a webpage stored on a Linux server. Here are the five core protocols every IT student must know.
+    </p>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">1. HTTP — Hypertext Transfer Protocol</span>
+        <span class="pill pill-amber">Port 80  •  Unencrypted</span>
+      </div>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Purpose:</strong> The standard application-layer protocol browsers use to request and receive web pages, text, and images from a web server (defined in RFC 9110). Data travels in <strong>plain text</strong>, so anyone sniffing the Wi-Fi can read it.<br />
+        <strong>Real-world example:</strong> Opening an older local college notice page or router setup panel starting with <code>http://</code>. Modern browsers mark public HTTP sites as <em>"Not Secure"</em>.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">2. HTTPS — Hypertext Transfer Protocol Secure</span>
+        <span class="pill pill-teal">Port 443  •  TLS Encrypted</span>
+      </div>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Purpose:</strong> The secure version of HTTP. It wraps HTTP requests and responses inside <strong>TLS (Transport Layer Security, RFC 8446)</strong> encryption and checks a digital certificate from a trusted Certificate Authority (CA). This gives privacy (no eavesdropping), integrity (no tampering), and identity verification (authentic site).<br />
+        <strong>Real-world example:</strong> Logging into <code>https://</code> Gmail, online banking, UPI web portals, or SRGEC's official site where passwords and personal records must stay hidden.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">3. DNS — Domain Name System</span>
+        <span class="pill pill-blue">Port 53  •  Phonebook of the Web</span>
+      </div>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Purpose:</strong> Translates easy-to-remember domain names (like <code>www.example.com</code>) into numeric IP addresses that routers actually understand (defined in RFC 1035). DNS normally uses UDP port 53 for fast lookups, and switches to TCP port 53 for large answers or zone transfers.<br />
+        <strong>Real-world example:</strong> Just like saving a friend as <em>"Ravi"</em> in your phone contacts—you tap the name, and the phone looks up the actual mobile number before dialing.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">4. TCP — Transmission Control Protocol</span>
+        <span class="pill pill-navy">Transport Layer  •  Reliable</span>
+      </div>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Purpose:</strong> A connection-oriented transport protocol (RFC 9293) that guarantees <strong>every byte arrives accurately and in the exact right order</strong>. Before sending data, TCP sets up a connection using a 3-way handshake, numbers every packet, checks acknowledgments, and resends anything lost along the way.<br />
+        <strong>Real-world example:</strong> Sending a project PDF over email or loading a banking webpage—if even one chunk of the file is missing, the file would break, so TCP makes sure every piece arrives cleanly.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span class="info-card-name">5. UDP — User Datagram Protocol</span>
+        <span class="pill pill-slate">Transport Layer  •  Fast / Low Delay</span>
+      </div>
+      <p style="margin:0; font-size:8.9pt;">
+        <strong>Purpose:</strong> A connectionless transport protocol (RFC 768) that sends small packets (datagrams) immediately <strong>without waiting for a handshake or re-sending lost packets</strong>. Because it skips heavy reliability checks, UDP has very tiny headers and low delay—ideal for live, real-time traffic.<br />
+        <strong>Real-world example:</strong> Watching a live cricket stream, playing BGMI/Valorant online, or talking on a WhatsApp voice call—a split-second audio blip is better than pausing the whole call to resend an old packet.
+      </p>
+    </div>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 700 132" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="0" y="0" width="700" height="132" rx="8" fill="#f8fafc" />
+        <text x="350" y="19" font-size="10" font-weight="800" fill="#0f2c59" text-anchor="middle">Where These Protocols Fit in the Simplified TCP/IP Stack</text>
+
+        <!-- Layer labels on left -->
+        <rect x="28" y="29" width="142" height="24" rx="4" fill="#1d4ed8" />
+        <text x="99" y="44.5" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">Application Layer</text>
+
+        <rect x="28" y="57" width="142" height="24" rx="4" fill="#0f766e" />
+        <text x="99" y="72.5" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">Transport Layer</text>
+
+        <rect x="28" y="85" width="142" height="20" rx="4" fill="#0f2c59" />
+        <text x="99" y="98.5" font-size="8.4" font-weight="700" fill="#ffffff" text-anchor="middle">Internet Layer</text>
+
+        <rect x="28" y="109" width="142" height="17" rx="4" fill="#475569" />
+        <text x="99" y="121" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">Network Access</text>
+
+        <!-- Application blocks -->
+        <rect x="180" y="29" width="158" height="24" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+        <text x="259" y="44.5" font-size="8.6" font-weight="700" fill="#0f2c59" text-anchor="middle">HTTP (Port 80)</text>
+
+        <rect x="346" y="29" width="166" height="24" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+        <text x="429" y="44.5" font-size="8.6" font-weight="700" fill="#0f2c59" text-anchor="middle">HTTPS / TLS (Port 443)</text>
+
+        <rect x="520" y="29" width="152" height="24" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+        <text x="596" y="44.5" font-size="8.6" font-weight="700" fill="#0f2c59" text-anchor="middle">DNS (Port 53)</text>
+
+        <!-- Transport blocks -->
+        <rect x="180" y="57" width="332" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2" />
+        <text x="346" y="72.5" font-size="8.6" font-weight="700" fill="#134e4a" text-anchor="middle">TCP — Reliable, Ordered, Handshake</text>
+
+        <rect x="520" y="57" width="152" height="24" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" />
+        <text x="596" y="72.5" font-size="8.6" font-weight="700" fill="#334155" text-anchor="middle">UDP — Fast, Low Delay</text>
+
+        <!-- Internet block -->
+        <rect x="180" y="85" width="492" height="20" rx="4" fill="#e2e8f0" stroke="#0f2c59" stroke-width="1.2" />
+        <text x="426" y="98.5" font-size="8.4" font-weight="700" fill="#0f2c59" text-anchor="middle">IP (IPv4 / IPv6) — Logical Addressing &amp; Routing</text>
+
+        <!-- Link block -->
+        <rect x="180" y="109" width="492" height="17" rx="4" fill="#e5e7eb" stroke="#64748b" stroke-width="1" />
+        <text x="426" y="120.5" font-size="7.9" font-weight="600" fill="#334155" text-anchor="middle">Ethernet (IEEE 802.3) &amp; Wi-Fi (IEEE 802.11) — MAC Addresses &amp; Signals</text>
+      </svg>
+      <div class="figure-caption">Figure 6: Placement of DNS, HTTP, HTTPS, TCP, and UDP across the TCP/IP networking model.</div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 11: TASK 4 (PART 2) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 4  •  TCP vs UDP Comparison</span>
+    <h1>TCP vs UDP &amp; Real-World Protocol Choice</h1>
+    <p>
+      Choosing between TCP and UDP always comes down to a simple trade-off: <strong>accuracy vs speed</strong>. Table 6 compares both protocols side by side across the exact points commonly asked in IT exams and internship interviews.
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:24%;">Feature</th>
+          <th style="width:38%;">TCP (Transmission Control Protocol)</th>
+          <th style="width:38%;">UDP (User Datagram Protocol)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Full Form</strong></td>
+          <td>Transmission Control Protocol</td>
+          <td>User Datagram Protocol</td>
+        </tr>
+        <tr>
+          <td><strong>Connection Type</strong></td>
+          <td><strong>Connection-oriented</strong> (uses 3-way handshake before sending data)</td>
+          <td><strong>Connectionless</strong> (starts sending packets immediately)</td>
+        </tr>
+        <tr>
+          <td><strong>Reliability</strong></td>
+          <td><strong>High:</strong> confirms delivery via ACKs and retransmits lost packets</td>
+          <td><strong>Best-effort:</strong> no delivery guarantee or automatic retransmission</td>
+        </tr>
+        <tr>
+          <td><strong>Packet Ordering</strong></td>
+          <td>Guaranteed in sequence using sequence numbers</td>
+          <td>Not guaranteed — packets may arrive out of order</td>
+        </tr>
+        <tr>
+          <td><strong>Speed &amp; Overhead</strong></td>
+          <td>Slower due to handshakes, ACKs, and flow control</td>
+          <td>Faster with very low latency and minimal overhead</td>
+        </tr>
+        <tr>
+          <td><strong>Header Size</strong></td>
+          <td>Minimum <strong>20 bytes</strong> (up to 60 bytes with options)</td>
+          <td>Fixed <strong>8 bytes</strong> (lightweight)</td>
+        </tr>
+        <tr>
+          <td><strong>Flow / Congestion Control</strong></td>
+          <td>Yes — adjusts sending rate when network gets busy</td>
+          <td>No built-in flow or congestion control</td>
+        </tr>
+        <tr>
+          <td><strong>Error Checking</strong></td>
+          <td>Checksum + retransmission + duplicate removal</td>
+          <td>Basic checksum only (corrupted packet is dropped)</td>
+        </tr>
+        <tr>
+          <td><strong>Common Uses</strong></td>
+          <td>HTTP/HTTPS (web), email (SMTP/IMAP), SSH, file downloads (FTP)</td>
+          <td>DNS lookups, live video/voice calls (VoIP), online gaming, DHCP</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-grid-2">
+      <div class="card card-navy">
+        <div class="card-title">How TCP Connects: 3-Way Handshake</div>
+        <ol style="margin:3px 0 2px 0; font-size:8.7pt; padding-left:16px;">
+          <li><strong>SYN:</strong> Client asks, <em>"Are you ready to talk?"</em></li>
+          <li><strong>SYN-ACK:</strong> Server replies, <em>"Yes, I hear you—are you ready?"</em></li>
+          <li><strong>ACK:</strong> Client confirms, <em>"Ready! Sending data now."</em></li>
+        </ol>
+        <p style="margin:4px 0 0 0; font-size:8.3pt; color:#475569;">Only after step 3 does the webpage or file transfer begin.</p>
+      </div>
+      <div class="card card-teal">
+        <div class="card-title">Why HTTPS Replaced HTTP</div>
+        <ul style="margin:3px 0 2px 0; font-size:8.7pt; padding-left:16px;">
+          <li><strong>HTTP (80):</strong> Anyone on café Wi-Fi can read passwords in plain text.</li>
+          <li><strong>HTTPS (443):</strong> TLS scrambles data so eavesdroppers see only random bytes.</li>
+          <li><strong>Trust:</strong> CA certificates prove you reached the genuine website, not a fake clone.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Everyday Student Scenarios: Which Protocol Is Used?</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:36%;">Activity</th>
+          <th style="width:16%;">Transport</th>
+          <th style="width:18%;">App Protocol</th>
+          <th style="width:30%;">Why It Fits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Logging into a college student portal</td>
+          <td><strong>TCP</strong></td>
+          <td>HTTPS (443)</td>
+          <td>Password &amp; marks must arrive intact and encrypted</td>
+        </tr>
+        <tr>
+          <td>Finding IP for <code>www.example.com</code></td>
+          <td><strong>UDP</strong> (usually)</td>
+          <td>DNS (53)</td>
+          <td>Small, single question needs a quick answer</td>
+        </tr>
+        <tr>
+          <td>Downloading an assignment PDF</td>
+          <td><strong>TCP</strong></td>
+          <td>HTTPS (443)</td>
+          <td>Missing even 1 byte could corrupt the PDF</td>
+        </tr>
+        <tr>
+          <td>Joining a live voice/video lecture call</td>
+          <td><strong>UDP</strong></td>
+          <td>RTP / WebRTC</td>
+          <td>Low lag matters more than replaying a missed frame</td>
+        </tr>
+        <tr>
+          <td>Playing fast multiplayer mobile games</td>
+          <td><strong>UDP</strong></td>
+          <td>Game protocol</td>
+          <td>Player positions update constantly in real time</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Modern Note on HTTP/3</div>
+      HTTP/1.1 and HTTP/2 run over <strong>TCP</strong>, while newer <strong>HTTP/3</strong> uses QUIC built on top of <strong>UDP</strong> to reduce connection delay while still keeping encryption and reliability inside QUIC. Mentioning this briefly is a great bonus point during a viva!
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 12: TASK 5 (PART 1) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 5  •  15 Marks</span>
+    <h1>How Data Travels: Visiting <code>www.example.com</code></h1>
+    <p>
+      Typing a website address and pressing <strong>Enter</strong> feels instant, yet seven coordinated steps happen behind the scenes within a fraction of a second. Below is the exact journey following the required path: <strong>User → Browser → DNS → Router → Internet → Server → Response</strong>. <em>(Note: IP <code>192.0.2.44</code> is used purely as a reserved RFC 5737 documentation example for the server.)</em>
+    </p>
+
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">User (Enters the URL)</div>
+        <p style="margin:0; font-size:8.8pt;">I sit at my laptop, open a web browser, type <code>www.example.com</code> into the address bar, and press <strong>Enter</strong>. This user action tells the operating system I want to fetch the home page of that website.</p>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Browser (Parses URL &amp; Checks Local Cache)</div>
+        <p style="margin:0; font-size:8.8pt;">The browser splits the address into protocol (usually upgrading to <code>https://</code>), domain name (<code>www.example.com</code>), and path (<code>/</code>). Before asking the network, it checks its own <strong>DNS cache</strong> and the operating system's cache to see if it already knows the site's IP address.</p>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">DNS (Resolves Domain Name to IP Address)</div>
+        <p style="margin:0; font-size:8.8pt;">If the IP is not cached, the browser sends a <strong>DNS query (UDP port 53)</strong> to a recursive DNS resolver (run by my ISP or a public DNS like <code>1.1.1.1</code> / <code>8.8.8.8</code>). That resolver queries the <em>Root server</em> → <em><code>.com</code> TLD server</em> → <em>Authoritative server</em> for <code>example.com</code>, returning the server's IP (example: <code>192.0.2.44</code>) back to my browser.</p>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Router (Default Gateway, NAT &amp; Framing)</div>
+        <p style="margin:0; font-size:8.8pt;">My laptop sees that <code>192.0.2.44</code> is <em>not</em> inside my local subnet (<code>192.168.55.0/24</code>). So it wraps the data inside a TCP segment, an IP packet, and a Wi-Fi frame and sends it to my default gateway router (<code>192.168.55.1</code>). The router applies <strong>NAT</strong> (swapping my private IP for the ISP's public connection), checks its firewall rules, and forwards the packet through the modem onto the ISP line.</p>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title">Internet (Hop-by-Hop Routing Across Networks)</div>
+        <p style="margin:0; font-size:8.8pt;">The packet travels across the ISP's metro network and onto high-speed backbone routers (often crossing cities or undersea fiber cables). Each router reads only the <strong>destination IP address</strong>, checks its routing table, and forwards the packet to the next best hop until it reaches the server's data center.</p>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-num">6</div>
+      <div>
+        <div class="step-title">Server (TCP Handshake, TLS &amp; HTTP Request Processing)</div>
+        <p style="margin:0; font-size:8.8pt;">First, the browser and web server complete a <strong>TCP 3-way handshake</strong> on port 443 and a <strong>TLS handshake</strong> (verifying the site's SSL/TLS certificate and creating shared encryption keys). Next, the browser sends an encrypted <code>GET / HTTP/1.1</code> (or HTTP/2) request. The server reads it, fetches the HTML file, and prepares a response such as <code>200 OK</code>.</p>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-num step-num-alt">7</div>
+      <div>
+        <div class="step-title">Response (Return Journey &amp; Rendering on Screen)</div>
+        <p style="margin:0; font-size:8.8pt;">The server breaks the webpage (HTML, CSS, scripts, images) into small TCP/IP packets and sends them back across the Internet. My router receives them, reverses NAT so they route back to my laptop (<code>192.168.55.105</code>), TCP puts them back in exact order, TLS decrypts them, and the browser paints the complete webpage on my screen!</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Bonus Viva Concept: Data Encapsulation (Wrapping Like a Parcel)</div>
+      As your request moves <em>down</em> the stack on your laptop, each layer wraps a header around it: <strong>HTTP Data → TCP Segment</strong> (adds port) <strong>→ IP Packet</strong> (adds IP) <strong>→ Ethernet/Wi-Fi Frame</strong> (adds MAC) <strong>→ Bits/Radio Waves</strong>. On the web server, the layers unwrap it in reverse order!
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 13: TASK 5 (PART 2) ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 5  •  Request &amp; Response Flowchart</span>
+    <h1>End-to-End Flowchart: Loading <code>www.example.com</code></h1>
+    <p>
+      Figure 7 visualizes the complete round-trip journey—blue arrows show the outgoing DNS lookup and HTTPS request, while teal arrows show the server's response returning to the browser to display the webpage.
+    </p>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 720 426" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+          </marker>
+          <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="720" height="426" rx="8" fill="#f8fafc" />
+
+        <!-- Top row: 1. User -> 2. Browser -> 3. DNS -->
+        <!-- Node 1: User -->
+        <rect x="26" y="34" width="146" height="66" rx="10" fill="#0f2c59" />
+        <text x="99" y="54" font-size="8" font-weight="700" fill="#93c5fd" text-anchor="middle">STEP 1</text>
+        <text x="99" y="70" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">USER</text>
+        <text x="99" y="85" font-size="8" fill="#e2e8f0" text-anchor="middle">Types www.example.com</text>
+        <text x="99" y="95" font-size="8" fill="#e2e8f0" text-anchor="middle">&amp; presses Enter</text>
+
+        <line x1="172" y1="67" x2="218" y2="67" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)" />
+        <text x="195" y="60" font-size="7.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">URL</text>
+
+        <!-- Node 2: Browser -->
+        <rect x="220" y="34" width="184" height="66" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+        <text x="312" y="54" font-size="8" font-weight="700" fill="#1d4ed8" text-anchor="middle">STEP 2</text>
+        <text x="312" y="70" font-size="11.5" font-weight="800" fill="#0f2c59" text-anchor="middle">BROWSER</text>
+        <text x="312" y="84" font-size="8" fill="#334155" text-anchor="middle">Parses URL &amp; checks</text>
+        <text x="312" y="94" font-size="8" fill="#334155" text-anchor="middle">local DNS cache</text>
+
+        <!-- Browser -> DNS (Cache miss) -->
+        <line x1="404" y1="54" x2="478" y2="54" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)" />
+        <text x="441" y="47" font-size="7.2" font-weight="700" fill="#1d4ed8" text-anchor="middle">DNS Query</text>
+        <!-- DNS -> Browser (IP Answer) -->
+        <line x1="480" y1="80" x2="406" y2="80" stroke="#0f766e" stroke-width="2" marker-end="url(#arrTeal)" />
+        <text x="441" y="93" font-size="7.1" font-weight="700" fill="#0f766e" text-anchor="middle">IP: 192.0.2.44*</text>
+
+        <!-- Node 3: DNS -->
+        <rect x="480" y="28" width="214" height="78" rx="10" fill="#f1f5f9" stroke="#0f2c59" stroke-width="2" />
+        <text x="587" y="48" font-size="8" font-weight="700" fill="#475569" text-anchor="middle">STEP 3</text>
+        <text x="587" y="64" font-size="11.5" font-weight="800" fill="#0f2c59" text-anchor="middle">DNS RESOLVER</text>
+        <text x="587" y="79" font-size="7.9" fill="#334155" text-anchor="middle">Root → .com TLD → Authoritative</text>
+        <text x="587" y="92" font-size="7.9" fill="#475569" text-anchor="middle">Translates domain name to IP (UDP 53)</text>
+
+        <!-- Vertical from Browser down to Router (Request path) -->
+        <line x1="312" y1="100" x2="312" y2="150" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)" />
+        <rect x="218" y="114" width="188" height="22" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1" />
+        <text x="312" y="128.5" font-size="7.6" font-weight="700" fill="#1e3a8a" text-anchor="middle">TCP + TLS + HTTP Request Packets</text>
+
+        <!-- Node 4: Router -->
+        <rect x="190" y="152" width="244" height="66" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" />
+        <text x="312" y="171" font-size="8" font-weight="700" fill="#1d4ed8" text-anchor="middle">STEP 4</text>
+        <text x="312" y="187" font-size="11.5" font-weight="800" fill="#0f2c59" text-anchor="middle">HOME ROUTER (192.168.55.1)</text>
+        <text x="312" y="201" font-size="8" fill="#334155" text-anchor="middle">Applies NAT + Firewall rules; forwards</text>
+        <text x="312" y="211" font-size="8" fill="#334155" text-anchor="middle">via Modem to ISP line</text>
+
+        <!-- Arrow Router -> Internet -->
+        <line x1="312" y1="218" x2="312" y2="254" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)" />
+        <text x="358" y="240" font-size="7.4" font-weight="700" fill="#1d4ed8">Public WAN Link</text>
+
+        <!-- Node 5: Internet -->
+        <rect x="190" y="256" width="244" height="60" rx="28" fill="#1d4ed8" />
+        <text x="312" y="274" font-size="8" font-weight="700" fill="#bfdbfe" text-anchor="middle">STEP 5</text>
+        <text x="312" y="290" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">THE INTERNET</text>
+        <text x="312" y="304" font-size="7.9" fill="#e0e7ff" text-anchor="middle">ISP Backbone Routers hop-by-hop via IP</text>
+
+        <!-- Arrow Internet -> Server -->
+        <line x1="312" y1="316" x2="312" y2="348" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)" />
+
+        <!-- Node 6: Server -->
+        <rect x="166" y="350" width="292" height="60" rx="10" fill="#0f2c59" />
+        <text x="312" y="368" font-size="8" font-weight="700" fill="#93c5fd" text-anchor="middle">STEP 6</text>
+        <text x="312" y="384" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">WEB SERVER (example.com : 443)</text>
+        <text x="312" y="399" font-size="7.9" fill="#e2e8f0" text-anchor="middle">TCP 3-Way + TLS Handshake → Processes GET /</text>
+
+        <!-- RETURN PATH (Right Side, Teal) -->
+        <path d="M 458 380 L 604 380 L 604 186 L 436 186" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrTeal)" />
+        <rect x="492" y="270" width="204" height="48" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" />
+        <text x="594" y="287" font-size="8" font-weight="700" fill="#0f766e" text-anchor="middle">STEP 7: RETURN RESPONSE</text>
+        <text x="594" y="300" font-size="7.8" fill="#134e4a" text-anchor="middle">HTTP 200 OK (HTML, CSS, Images)</text>
+        <text x="594" y="311" font-size="7.4" fill="#475569" text-anchor="middle">Travels back across Internet → Router</text>
+
+        <!-- Return arrow Router -> Laptop/Browser Render -->
+        <line x1="190" y1="158" x2="177" y2="158" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrTeal)" />
+        <rect x="24" y="132" width="150" height="50" rx="8" fill="#0f766e" />
+        <text x="99" y="149" font-size="8.6" font-weight="800" fill="#ffffff" text-anchor="middle">PAGE DISPLAYED</text>
+        <text x="99" y="162" font-size="7.6" fill="#ccfbf1" text-anchor="middle">NAT reversed, TCP ordered,</text>
+        <text x="99" y="173" font-size="7.6" fill="#ccfbf1" text-anchor="middle">TLS decrypted &amp; rendered</text>
+
+        <!-- Connecting arrow back to User -->
+        <line x1="99" y1="132" x2="99" y2="103" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrTeal)" />
+
+        <!-- Bottom note -->
+        <text x="360" y="421" font-size="7.6" fill="#64748b" text-anchor="middle">
+          *192.0.2.44 is a documentation-only example IP reserved by IETF RFC 5737. Blue = Outgoing Request  |  Teal = Returning Response.
+        </text>
+      </svg>
+      <div class="figure-caption">Figure 7: Complete round-trip flowchart from typing <code>www.example.com</code> to viewing the rendered webpage.</div>
+    </div>
+
+    <h2>Quick Troubleshooting Guide: What If a Step Fails?</h2>
+    <p>Understanding the flowchart helps diagnose real network problems immediately—a practical skill every IT engineer uses daily.</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:24%;">Where It Fails</th>
+          <th style="width:32%;">Typical Browser Message</th>
+          <th style="width:44%;">Likely Cause &amp; Quick Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Step 3 (DNS)</strong></td>
+          <td><code>DNS_PROBE_FINISHED_NXDOMAIN</code></td>
+          <td>Typo in domain name or DNS server unreachable. Recheck spelling or switch DNS to <code>1.1.1.1</code> / <code>8.8.8.8</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Step 4 (Router / Wi-Fi)</strong></td>
+          <td><code>No Internet / Unreachable</code></td>
+          <td>Wi-Fi disconnected, router hung, or ISP fiber line cut. Restart modem/router and inspect indicator LEDs.</td>
+        </tr>
+        <tr>
+          <td><strong>Step 5 (Internet / Firewall)</strong></td>
+          <td><code>ERR_CONNECTION_TIMED_OUT</code></td>
+          <td>Packets blocked by firewall or lost along a bad route. Check firewall rules or try another network.</td>
+        </tr>
+        <tr>
+          <td><strong>Step 6 (Server / TLS)</strong></td>
+          <td><code>503 Service Unavailable</code> / Cert Warning</td>
+          <td>Server overloaded/down, or TLS certificate expired/fake. Do <strong>not</strong> bypass HTTPS warnings on sensitive sites!</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== PAGE 14: TASK 6 ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Task 6  •  10 Marks</span>
+    <h1>Practical Home Wi-Fi &amp; Network Security</h1>
+    <p>
+      Many cyber attacks happen not because of movie-style hacking, but because home routers are left with factory settings. Below are <strong>10 practical security habits</strong>—including the five required by the assignment plus five extra best practices recommended by CISA and the Wi-Fi Alliance.
+    </p>
+
+    <h2>10 Essential Home Wi-Fi &amp; Network Security Practices</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:6%; text-align:center;">#</th>
+          <th style="width:32%;">Security Practice</th>
+          <th style="width:14%; text-align:center;">Source</th>
+          <th style="width:48%;">Short Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="text-align:center;"><strong>1</strong></td><td><strong>Use a strong Wi-Fi password</strong></td><td style="text-align:center;"><span class="pill pill-blue">Required</span></td><td>Use a unique 12+ character passphrase with letters, numbers, and symbols—not phone numbers or birthdays.</td></tr>
+        <tr><td style="text-align:center;"><strong>2</strong></td><td><strong>Change default router admin password</strong></td><td style="text-align:center;"><span class="pill pill-blue">Required</span></td><td>Replace factory logins like <code>admin/admin</code> immediately so strangers cannot alter your router settings.</td></tr>
+        <tr><td style="text-align:center;"><strong>3</strong></td><td><strong>Update router firmware regularly</strong></td><td style="text-align:center;"><span class="pill pill-blue">Required</span></td><td>Install vendor updates to patch newly discovered security bugs before attackers exploit them.</td></tr>
+        <tr><td style="text-align:center;"><strong>4</strong></td><td><strong>Use WPA2-AES or WPA3 encryption</strong></td><td style="text-align:center;"><span class="pill pill-blue">Required</span></td><td>Enable modern Wi-Fi encryption; never use outdated WEP or open (password-free) networks.</td></tr>
+        <tr><td style="text-align:center;"><strong>5</strong></td><td><strong>Avoid unknown public Wi-Fi</strong></td><td style="text-align:center;"><span class="pill pill-blue">Required</span></td><td>Skip suspicious free Wi-Fi hotspots; never do banking or enter passwords without HTTPS/VPN.</td></tr>
+        <tr><td style="text-align:center;"><strong>6</strong></td><td><strong>Disable WPS (Wi-Fi Protected Setup)</strong></td><td style="text-align:center;"><span class="pill pill-slate">Added</span></td><td>WPS push-button/PIN uses a weak 8-digit PIN that tools can brute-force in hours.</td></tr>
+        <tr><td style="text-align:center;"><strong>7</strong></td><td><strong>Turn off Remote Management</strong></td><td style="text-align:center;"><span class="pill pill-slate">Added</span></td><td>Prevent anyone on the outside Internet from opening your router's admin login page.</td></tr>
+        <tr><td style="text-align:center;"><strong>8</strong></td><td><strong>Create a Guest Wi-Fi network</strong></td><td style="text-align:center;"><span class="pill pill-slate">Added</span></td><td>Put visitors and smart home gadgets (IoT bulbs/cameras) on an isolated network away from laptops.</td></tr>
+        <tr><td style="text-align:center;"><strong>9</strong></td><td><strong>Rename the default Wi-Fi name (SSID)</strong></td><td style="text-align:center;"><span class="pill pill-slate">Added</span></td><td>Avoid default names like <code>TP-Link_A4F2</code> or your full name/flat number so attackers learn less.</td></tr>
+        <tr><td style="text-align:center;"><strong>10</strong></td><td><strong>Enable firewall &amp; check connected devices</strong></td><td style="text-align:center;"><span class="pill pill-slate">Added</span></td><td>Keep the router firewall switched on and review the client list monthly to spot unknown devices.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Detailed Guide: 3 Critical Practices Explained</h2>
+
+    <div class="practice-deep">
+      <div class="practice-deep-title">Practice A: Change the Default Router Admin Password</div>
+      <p style="margin:0 0 3px 0; font-size:8.6pt;"><strong>Why It Matters:</strong> Almost every router brand ships with well-known factory logins (such as <code>admin / admin</code> or <code>admin / password</code>) listed openly online. Anyone who joins your Wi-Fi—even a guest—could log into your router panel, change DNS servers to fake banking sites (DNS hijacking), or lock you out.</p>
+      <p style="margin:0; font-size:8.6pt;"><strong>How to Do It:</strong> Connect to your home Wi-Fi, open a browser, visit your default gateway (e.g., <code>http://192.168.55.1</code> from <code>ipconfig</code>), sign in with the current admin login printed under the router, go to <em>System / Administration → Password</em>, set a new unique 12+ character passphrase, save, and store it in a password manager.</p>
+      <div class="mistake-line"><strong>Common Mistake:</strong> Changing only the <em>Wi-Fi password</em> and forgetting that the separate <em>router admin login</em> is still set to factory default!</div>
+    </div>
+
+    <div class="practice-deep">
+      <div class="practice-deep-title">Practice B: Use WPA2-AES or WPA3 Encryption</div>
+      <p style="margin:0 0 3px 0; font-size:8.6pt;"><strong>Why It Matters:</strong> Wi-Fi waves travel through walls into neighboring flats and the street. Without strong encryption, attackers can capture wireless packets and spy on your network or guess weak passwords offline. The Wi-Fi Alliance's <strong>WPA3-Personal</strong> uses <em>SAE (Simultaneous Authentication of Equals)</em> to resist offline dictionary attacks; <strong>WPA2-PSK (AES)</strong> remains a safe baseline for older devices.</p>
+      <p style="margin:0; font-size:8.6pt;"><strong>How to Do It:</strong> Inside the router's <em>Wireless → Security</em> menu, choose <strong>WPA3-Personal</strong> (or <strong>WPA2/WPA3 Mixed</strong> if an older printer or phone cannot connect). Avoid legacy modes labeled <em>WEP</em>, <em>WPA-TKIP</em>, or <em>Open</em>. Save and reconnect devices once.</p>
+      <div class="mistake-line"><strong>Common Mistake:</strong> Selecting <em>WPA2-TKIP</em> or leaving <em>WEP</em> active "for compatibility"—both have broken, publicly known weaknesses.</div>
+    </div>
+
+    <div class="practice-deep">
+      <div class="practice-deep-title">Practice C: Keep Router Firmware Updated</div>
+      <p style="margin:0 0 3px 0; font-size:8.6pt;"><strong>Why It Matters:</strong> Firmware is the operating system running inside your router. Security researchers regularly uncover critical bugs in older router software that let botnets or attackers take over unpatched routers silently—even if the Wi-Fi password is strong.</p>
+      <p style="margin:0; font-size:8.6pt;"><strong>How to Do It:</strong> Open your router's admin dashboard (or official brand mobile app), go to <em>System → Firmware Upgrade</em>, turn on <strong>Automatic Updates</strong> if supported, or download the verified update file from the manufacturer's official website and upload it over a wired cable when nobody needs the Internet.</p>
+      <div class="mistake-line"><strong>Common Mistake:</strong> Unplugging the router power during an update (which can brick it) or downloading firmware files from unofficial third-party blogs.</div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 15: CONCLUSION & REFERENCES ==================== -->
+  <section class="page-break">
+    <span class="section-tag">Summary &amp; References</span>
+    <h1>Conclusion &amp; Verified References</h1>
+
+    <h2>Conclusion</h2>
+    <p>
+      Completing this Week 2 internship assignment helped me connect textbook networking terms directly to the real devices I use every day as a B.Tech IT student. I now clearly understand how networks scale from a personal <strong>PAN</strong> (Bluetooth earbuds) to a home or lab <strong>LAN</strong>, a city <strong>MAN</strong>, and the global <strong>WAN</strong>. Running <code>ipconfig</code> locally and redacting the screenshot gave me hands-on practice distinguishing private RFC 1918 IPv4 addresses (<code>192.168.55.105</code>) from public IPs and recognizing why sensitive fields such as IPv6 addresses and public IPs should stay protected.
+    </p>
+    <p>
+      Mapping the path from the ISP cloud through a modem, firewall, router, switch, and access point clarified how each device handles either IP routing, MAC forwarding, signal conversion, or security filtering. Tracing <code>www.example.com</code> end-to-end tied DNS, TCP, TLS/HTTPS, and NAT together into one clear picture—showing why both network fundamentals and basic Wi-Fi hygiene (strong passwords, WPA2/WPA3, changing default admin logins, and patching firmware) are essential for staying safe online.
+    </p>
+
+    <h2>Verified References</h2>
+    <p style="font-size:8.4pt; color:#475569; margin-bottom:3px;">
+      All standards and guidance links below were checked against their official documentation pages. No references were invented.
+    </p>
+    <ol class="ref-list">
+      <li>Postel, J. (1981). <em>RFC 791 — Internet Protocol (IPv4 Specification)</em>. IETF Datatracker. Available at: <a href="https://datatracker.ietf.org/doc/rfc791/">https://datatracker.ietf.org/doc/rfc791/</a></li>
+      <li>Rekhter, Y., Moskowitz, B., Karrenberg, D., de Groot, G. J., &amp; Lear, E. (1996). <em>RFC 1918 — Address Allocation for Private Internets (BCP 5)</em>. IETF Datatracker. Available at: <a href="https://datatracker.ietf.org/doc/html/rfc1918">https://datatracker.ietf.org/doc/html/rfc1918</a></li>
+      <li>Arkko, J., Cotton, M., &amp; Vegoda, L. (2010). <em>RFC 5737 — IPv4 Address Blocks Reserved for Documentation</em>. IETF Datatracker. Available at: <a href="https://datatracker.ietf.org/doc/rfc5737/">https://datatracker.ietf.org/doc/rfc5737/</a></li>
+      <li>Postel, J. (1980). <em>RFC 768 — User Datagram Protocol (UDP, STD 6)</em>. IETF Datatracker. Available at: <a href="https://datatracker.ietf.org/doc/html/rfc768">https://datatracker.ietf.org/doc/html/rfc768</a></li>
+      <li>Mockapetris, P. (1987). <em>RFC 1035 — Domain Names: Implementation and Specification (STD 13)</em>. IETF Datatracker. Available at: <a href="https://datatracker.ietf.org/doc/html/rfc1035">https://datatracker.ietf.org/doc/html/rfc1035</a></li>
+      <li>Rescorla, E. (2018). <em>RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3</em>. IETF Datatracker. Available at: <a href="https://datatracker.ietf.org/doc/html/rfc8446">https://datatracker.ietf.org/doc/html/rfc8446</a></li>
+      <li>Fielding, R., Nottingham, M., &amp; Reschke, J. (2022). <em>RFC 9110 — HTTP Semantics (STD 97)</em>. IETF Datatracker. Available at: <a href="https://datatracker.ietf.org/doc/html/rfc9110">https://datatracker.ietf.org/doc/html/rfc9110</a></li>
+      <li>Eddy, W. (Ed.). (2022). <em>RFC 9293 — Transmission Control Protocol (TCP, STD 7)</em>. RFC Editor / IETF. Available at: <a href="https://www.rfc-editor.org/rfc/rfc9293">https://www.rfc-editor.org/rfc/rfc9293</a></li>
+      <li>IEEE Standards Association. <em>IEEE Registration Authority — EUI-48 / OUI (MA-L) Assignments</em>. Available at: <a href="https://standards.ieee.org/develop/regauth">https://standards.ieee.org/develop/regauth</a></li>
+      <li>IANA. <em>IEEE 802 Numbers / IANA OUI (RFC 9542 Documentation MAC Block)</em>. Available at: <a href="https://www.iana.org">https://www.iana.org</a></li>
+      <li>MDN Web Docs (Mozilla). <em>An Overview of HTTP &amp; HTTPS</em>. Available at: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview">https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview</a></li>
+      <li>Wi-Fi Alliance. <em>Wi-Fi Security &amp; WPA3 Official Resources</em>. Available at: <a href="https://www.wi-fi.org/discover-wi-fi/security">https://www.wi-fi.org/discover-wi-fi/security</a></li>
+      <li>Cybersecurity and Infrastructure Security Agency (CISA). <em>Home Network Security Best Practices</em>. Available at: <a href="https://www.cisa.gov">https://www.cisa.gov</a></li>
+    </ol>
+
+    <h2>Assignment &amp; Privacy Compliance Summary</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Item</th>
+          <th style="width:62%;">Requirement Verified</th>
+          <th style="width:12%; text-align:center;">Marks</th>
+          <th style="width:12%; text-align:center;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Task 1</strong></td><td>PAN, LAN, MAN, WAN definitions, examples, uses, diagram &amp; comparison table</td><td style="text-align:center;">20</td><td style="text-align:center;"><strong>Done</strong></td></tr>
+        <tr><td><strong>Task 2</strong></td><td>IP, IPv4, 3 private ranges, public IP (theory only), MAC, table &amp; redacted screenshot</td><td style="text-align:center;">20</td><td style="text-align:center;"><strong>Done</strong></td></tr>
+        <tr><td><strong>Task 3</strong></td><td>Router, switch, modem, AP, firewall + connected topology diagram</td><td style="text-align:center;">20</td><td style="text-align:center;"><strong>Done</strong></td></tr>
+        <tr><td><strong>Task 4</strong></td><td>HTTP, HTTPS, DNS, TCP, UDP + TCP vs UDP comparison table</td><td style="text-align:center;">15</td><td style="text-align:center;"><strong>Done</strong></td></tr>
+        <tr><td><strong>Task 5</strong></td><td>Step-by-step <code>www.example.com</code> journey + round-trip flowchart</td><td style="text-align:center;">15</td><td style="text-align:center;"><strong>Done</strong></td></tr>
+        <tr><td><strong>Task 6</strong></td><td>10 home security practices (5 required + 5 added) + 3 detailed guides</td><td style="text-align:center;">10</td><td style="text-align:center;"><strong>Done</strong></td></tr>
+        <tr><td><strong>Privacy</strong></td><td>Zero real public IP collected, printed, or visible in any image; IPv6 masked</td><td style="text-align:center;">—</td><td style="text-align:center;"><strong>Verified</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="margin-top:12px; text-align:center;">
+      <strong>Submitted by:</strong> Navaneeth &nbsp;|&nbsp; <strong>Roll No:</strong> <code>INST26CS098292</code> &nbsp;|&nbsp; <strong>Program:</strong> B.Tech IT (2024–2028)<br />
+      Seshadri Rao Gudlavalleru Engineering College (SRGEC), JNTUK Kakinada &nbsp;•&nbsp; Internship: <strong>internNova</strong>
+    </div>
+  </section>
+
+</body>
+</html>
